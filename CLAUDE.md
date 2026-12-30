@@ -70,7 +70,29 @@ Functions: `getData()`, `saveData(data)`, `updateSection(name, value)`, `resetDa
 `hasFormData()` (true if anything has been filled in; the template does not count).
 `saveData` and `updateSection` return `true`/`false`, so pages can report a failed save.
 
-`template` is `"minimal"`, `"modern"` or `"dark"` (chosen in `templates.html`, `js/templates.js`).
+`template` is the id of a registered template (chosen in `templates.html`, `js/templates.js`).
+Switching templates changes only this value, through `updateSection("template", id)`.
+
+## Templates (`templates/`, `js/template-registry.js`)
+
+- To add one: create `templates/<id>.js` and `templates/<id>.css`, then add the id to
+  `TEMPLATE_IDS` in `js/template-registry.js`. Nothing else needs to change.
+- The `.js` file calls `registerTemplate({ id, name, category, description, colors, render, cssCopy })`,
+  plus `theme: "dark"` if it uses the dark variables. `colors` is 3 or 4 hex values for the swatches.
+- `category` is one of Professional, Creative, Colorful, Developer, Minimal.
+- `render(data)` returns one element, built with the helpers in `js/preview.js` (`createPhoto`,
+  `createIntro`, `createSkills`, `createProjects`, `createEducation`, `createContact`, `addParts`).
+  They handle empty sections, unsafe links and placeholders. A template that builds its own
+  parts must do the same, and keep the classes `placeholder`, `pf-photo` and `pf-initials`.
+- Every CSS rule starts with `.tpl-<id>`. For its own palette, a template sets the colour
+  variables on `.tpl-<id>`; this is the only place outside `style.css` with colour values.
+- `cssCopy` repeats the rules of the `.css` file, for "Download HTML" when the site is opened from
+  disk. Change one, change both. On a web server, Download HTML warns in the console if they differ.
+- Text contrast must pass WCAG AA (4.5:1) on both `--bg` and `--surface`. Check printing too:
+  shared print rules are in `js/portfolio-css.js`.
+- `getTemplates()` returns all of them; `getTemplate(id)` gives the default for an unknown id.
+  Templates load while the page opens, so draw the first portfolio in `pageshow`.
+- `js/sample-data.js` holds the invented student shown in the gallery. It is never saved.
 
 ## Builder (`js/builder.js`, `js/validation.js`)
 
@@ -90,11 +112,11 @@ Functions: `getData()`, `saveData(data)`, `updateSection(name, value)`, `resetDa
 ## Portfolio (`js/preview.js`)
 
 - `renderPreview(data, container)` draws the portfolio. Load `js/validation.js` and
-  `js/portfolio-css.js` before it.
+  `js/portfolio-css.js` before it, and `js/template-registry.js` after it.
 - Empty sections are left out, and so are links, emails and phone numbers that are not valid.
 - Placeholder text such as "Your name" has the class `placeholder`. `js/preview-page.js`
   removes those elements on `preview.html`, so they are never downloaded.
-- Template styles are text in `js/portfolio-css.js`, not in `style.css`, so "Download HTML" can
+- Styles shared by all templates are text in `js/portfolio-css.js`, not in `style.css`, so "Download HTML" can
   include them (browsers block reading a .css file when the site is opened from disk). They
   react to the width of the portfolio itself (`@container`), not the screen. Colours come
   from `data-theme` on it.

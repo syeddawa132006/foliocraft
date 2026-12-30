@@ -1,0 +1,5 @@
+/* Dark: one column on the left. The colours come from theme: "dark" in dark.js.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in dark.js too. */
+
+.tpl-dark .pf-photo { margin-bottom: -12px; }

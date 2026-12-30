@@ -1,8 +1,10 @@
 /* ==========================================================================
    preview.js - draws the finished portfolio.
-   renderPreview(data, container) is the only function other files need.
-   Uses getErrorMessage() from validation.js and the styles in portfolio-css.js,
-   so load those files first.
+   Pages call renderPreview(data, container). It asks the chosen template in
+   templates/<id>.js to arrange the parts, which are made by the create...()
+   functions below.
+   Load validation.js and portfolio-css.js before this file, and
+   template-registry.js after it.
    ========================================================================== */
 
 // Add the portfolio styles to this page
@@ -56,23 +58,16 @@ function createSection(className, title) {
    Each function returns an element, or null if the section is empty. */
 
 // The photo, or a circle with the user's initials if there is no photo
-function createPhoto(personal, container) {
+function createPhoto(personal) {
   const url = personal.photoUrl;
 
   if (isFilledAndValid("link", url) && !brokenPhotos.has(url)) {
-    // Use the same image again if it has not changed, so it does not flicker
-    const oldPhoto = container.querySelector("img.pf-photo");
-    const photo = oldPhoto && oldPhoto.getAttribute("src") === url
-      ? oldPhoto
-      : createElement("img", "pf-photo");
-
-    if (photo !== oldPhoto) {
-      photo.src = url;
-      photo.addEventListener("error", function () {
-        brokenPhotos.add(url);
-        photo.replaceWith(createInitials(personal.name));
-      });
-    }
+    const photo = createElement("img", "pf-photo");
+    photo.src = url;
+    photo.addEventListener("error", function () {
+      brokenPhotos.add(url);
+      photo.replaceWith(createInitials(personal.name));
+    });
     photo.alt = personal.name ? "Photo of " + personal.name : "Profile photo";
     return photo;
   }
@@ -182,9 +177,9 @@ function createContact(contact) {
   return section;
 }
 
-/* ---------- Main function ---------- */
+/* ---------- Putting it together ---------- */
 
-// Puts parts inside a box, leaving out empty sections (null)
+// Puts parts inside a box, leaving out empty sections (null). Templates use it.
 function addParts(box, parts) {
   parts.forEach(function (part) {
     if (part !== null) box.appendChild(part);
@@ -192,35 +187,32 @@ function addParts(box, parts) {
   return box;
 }
 
+// If the photo has not changed, keep the image that is already on the page, so
+// it does not flicker while the user types
+function keepOldPhoto(portfolio, container) {
+  const oldPhoto = container.querySelector("img.pf-photo");
+  const newPhoto = portfolio.querySelector("img.pf-photo");
+
+  if (oldPhoto && newPhoto && oldPhoto.getAttribute("src") === newPhoto.getAttribute("src")) {
+    oldPhoto.alt = newPhoto.alt;
+    oldPhoto.className = newPhoto.className;
+    newPhoto.replaceWith(oldPhoto);
+  }
+}
+
 // Draws the whole portfolio inside container, replacing what was there.
 //   data      - the portfolio object from getData()
 //   container - the element to draw in
 function renderPreview(data, container) {
-  const knownTemplates = ["minimal", "modern", "dark"];
-  const template = knownTemplates.includes(data.template) ? data.template : "minimal";
+  const template = getTemplate(data.template);
+  if (!template) return; // files still loading: "pageshow" will draw it soon
 
-  const photo = createPhoto(data.personal, container);
-  const intro = createIntro(data.personal);
-  const skills = createSkills(data.skills);
-  const projects = createProjects(data.projects);
-  const education = createEducation(data.education);
-  const contact = createContact(data.contact);
+  // The class tpl-<id> switches on the styles in templates/<id>.css.
+  // data-theme gives the portfolio its own colours, separate from the website's.
+  const portfolio = createElement("div", "portfolio tpl-" + template.id);
+  portfolio.setAttribute("data-theme", template.theme || "light");
+  portfolio.appendChild(template.render(data));
 
-  // data-theme gives the portfolio its own colours, separate from the website's
-  const portfolio = createElement("div", "portfolio portfolio-" + template);
-  portfolio.setAttribute("data-theme", template === "dark" ? "dark" : "light");
-
-  const body = createElement("div", "portfolio-body");
-  if (template === "modern") {
-    // Two columns: photo and contact in the sidebar, the rest on the right
-    addParts(body, [
-      addParts(createElement("div", "pf-sidebar"), [photo, contact]),
-      addParts(createElement("div", "pf-content"), [intro, skills, projects, education])
-    ]);
-  } else {
-    addParts(body, [photo, intro, skills, projects, education, contact]);
-  }
-
-  portfolio.appendChild(body);
+  keepOldPhoto(portfolio, container);
   container.replaceChildren(portfolio); // swap old for new in one go
 }

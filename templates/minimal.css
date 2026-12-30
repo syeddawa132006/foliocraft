@@ -1,0 +1,20 @@
+/* Minimal: centred header and extra white space.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in minimal.js too. */
+
+.tpl-minimal .portfolio-body {
+  gap: 56px;
+  max-width: 640px;
+  padding: 56px 32px;
+}
+
+.tpl-minimal .pf-photo {
+  margin: 0 auto -32px; /* keeps the photo close to the name */
+}
+
+.tpl-minimal .pf-intro { text-align: center; }
+
+.tpl-minimal .pf-heading {
+  padding: 0;
+  border: 0;
+}

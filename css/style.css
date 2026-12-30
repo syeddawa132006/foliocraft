@@ -3,7 +3,7 @@
    1. Theme variables   2. Base   3. Layout    4. Navbar and footer
    5. Buttons           6. Cards  7. Forms     8. Chips
    9. Tooltip          10. Toast 11. Progress 12. Home page
-  13. Template cards   14. Dialog             15. Builder
+  13. Template gallery 14. Dialog            15. Builder
   16. Preview, Help    17. Mobile             18. Print
    ========================================================================== */
 
@@ -11,7 +11,7 @@
    Every colour in the project comes from here. Dark mode only changes the
    values, so no other rule has to be written twice.
    data-theme normally sits on <html>, but it also works on a single element:
-   the template thumbnails use it to keep their own colours. */
+   each portfolio uses it to keep its own colours. */
 :root,
 [data-theme="light"] {
   --primary: #111827;
@@ -462,123 +462,167 @@ button.chip-selected:hover {
   color: var(--text-muted);
 }
 
-/* 13. TEMPLATE CARDS ------------------------------------------------------- */
+/* 13. TEMPLATE GALLERY ------------------------------------------------------
+   The portfolio inside a thumbnail gets its look from templates/<id>.css */
+.gallery-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin-bottom: 16px;
+}
+
+.gallery-search {
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+.gallery-search label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.gallery-tools .chip { min-height: 44px; } /* same height as the search box */
+
+.gallery-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 16px;
+}
+
+.gallery-status p { margin: 0; }
+
+#gallery-count { color: var(--text-muted); }
+
+/* auto-fill keeps the cards the same size when a filter leaves only a few */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-empty {
+  padding: 48px 0;
+  text-align: center;
+}
+
 .template-card {
-  position: relative; /* the check icon is placed inside this card */
+  position: relative; /* the badge and the button area are placed inside it */
   display: flex;
   flex-direction: column;
   padding: 16px;
-  font: inherit;
-  text-align: left;
-  color: var(--text);
-  cursor: pointer;
 }
 
 .template-card:hover { border-color: var(--text-muted); }
 
-.template-card[aria-pressed="true"] { border-color: var(--accent); }
+.template-card-selected,
+.template-card-selected:hover { border-color: var(--accent); }
 
 .template-name {
-  margin-top: 16px;
+  margin: 16px 0 4px;
   font-size: 1.125rem;
-  font-weight: 600;
 }
 
-.template-text { color: var(--text-muted); }
+.template-open {
+  padding: 0;
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
 
-.template-check {
+/* An invisible layer over the whole card that belongs to the button, so a
+   click anywhere on the card works */
+.template-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+/* Draw the focus ring around the card instead of only the name */
+.template-open:focus-visible { outline: none; }
+
+.template-open:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.template-text {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.template-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto; /* same position on every card */
+}
+
+.template-tag {
+  padding: 2px 10px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+}
+
+/* The colour itself is set by js/templates.js. The border shows white ones. */
+.swatch {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+.template-badge {
   position: absolute;
   top: 8px;
   right: 8px;
-  display: none; /* only shown on the selected card */
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  font-weight: 700;
+  padding: 2px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--bg);
   background: var(--accent);
-  border-radius: 50%;
+  border-radius: 8px;
+  pointer-events: none; /* a click on the badge reaches the card's button */
 }
 
-.template-card[aria-pressed="true"] .template-check { display: flex; }
-
-/* Thumbnails: tiny page drawings made from plain boxes */
+/* A window that shows only the top of the small page inside it */
 .thumb {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 160px;
-  padding: 20px;
+  position: relative;
+  height: 200px;
   overflow: hidden;
-  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
 }
 
-.thumb-photo {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  background: var(--text-muted);
-  border-radius: 50%;
-}
-
-.thumb-line {
-  flex-shrink: 0;
-  width: 80%;
-  height: 6px;
-  background: var(--border);
-  border-radius: 8px;
-}
-
-.thumb-title {
-  width: 45%;
-  height: 10px;
-  background: var(--primary);
-}
-
-.thumb-boxes {
-  display: flex;
-  flex: 1;
-  gap: 8px;
-}
-
-.thumb-box {
-  flex: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-/* Minimal: everything centred in one column */
-.thumb-minimal {
-  align-items: center;
-  justify-content: center;
-}
-
-/* Modern: a sidebar on the left, content on the right */
-.thumb-modern {
-  flex-direction: row;
-  gap: 0;
-  padding: 0;
-}
-
-.thumb-sidebar,
-.thumb-content {
-  display: flex;
+/* A real page, 800px wide, shrunk to fit. js/templates.js sets --thumb-scale. */
+.thumb-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex; /* lets a short portfolio fill the height */
   flex-direction: column;
-  gap: 10px;
-  padding: 20px 12px;
+  width: 800px;
+  min-height: 900px;
+  transform: scale(var(--thumb-scale, 0.35));
+  transform-origin: top left;
 }
-
-.thumb-sidebar {
-  width: 32%;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-}
-
-.thumb-content { flex: 1; }
 
 .page-actions {
   justify-content: flex-end;
@@ -605,6 +649,44 @@ button.chip-selected:hover {
 .dialog-actions {
   justify-content: flex-end;
   margin-top: 24px;
+}
+
+/* Large template preview. [open] is needed: display: flex on its own would show
+   the dialog while it is closed. */
+.template-dialog { max-width: 1000px; }
+
+.template-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 48px);
+}
+
+.template-dialog-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 4px;
+}
+
+.template-dialog-top h2 { margin: 0; }
+
+/* Takes the free height and scrolls, so the buttons always stay visible */
+.dialog-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain; /* do not scroll the page behind */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.dialog-page {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
 }
 
 /* 15. BUILDER -------------------------------------------------------------- */
@@ -916,8 +998,8 @@ kbd {
   .preview-panel { max-height: none; }
 }
 
-/* The portfolio's own styles are in js/portfolio-css.js, because the downloaded
-   HTML file needs a copy of them. */
+/* The portfolio's own styles are in js/portfolio-css.js (shared by all templates)
+   and templates/<id>.css (one template). */
 
 /* 16. PREVIEW PAGE AND HELP ------------------------------------------------ */
 .preview-page main { padding: 0; } /* the portfolio uses the full width */

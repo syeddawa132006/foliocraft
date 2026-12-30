@@ -1,6 +1,6 @@
 /* ==========================================================================
    preview-page.js - the full-size portfolio on preview.html and its downloads.
-   Uses store.js, ui.js, portfolio-css.js and preview.js.
+   Uses store.js, ui.js, portfolio-css.js, preview.js and template-registry.js.
    ========================================================================== */
 
 const portfolioArea = document.getElementById("portfolio-area");
@@ -78,8 +78,10 @@ function escapeHtml(text) {
   return box.innerHTML;
 }
 
-// Builds the complete HTML file as text
-function buildHtmlFile() {
+// Builds the complete HTML file as text. "await" waits for the template's styles.
+async function buildHtmlFile() {
+  const templateCss = await getTemplateCss(getData().template);
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -88,7 +90,7 @@ function buildHtmlFile() {
 <title>${escapeHtml(getPortfolioTitle())}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
-${getThemeCss()}${PORTFOLIO_CSS}${DOWNLOAD_CSS}</style>
+${getThemeCss()}${PORTFOLIO_CSS}${DOWNLOAD_CSS}${templateCss}</style>
 </head>
 <body>
 ${portfolioArea.innerHTML}
@@ -106,9 +108,9 @@ function getFileName() {
   return (name || "my") + "-portfolio.html";
 }
 
-document.getElementById("download-html").addEventListener("click", function () {
+document.getElementById("download-html").addEventListener("click", async function () {
   // A Blob is a file in memory. A temporary link lets the user download it.
-  const file = new Blob([buildHtmlFile()], { type: "text/html" });
+  const file = new Blob([await buildHtmlFile()], { type: "text/html" });
   const address = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = address;

@@ -1,0 +1,56 @@
+/* Modern: sidebar on the left, content on the right.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in modern.js too. */
+
+/* Narrow width: ignore the two column boxes and stack everything, with contact
+   moved to the end */
+.tpl-modern .pf-sidebar,
+.tpl-modern .pf-content { display: contents; }
+
+.tpl-modern .pf-contact { order: 1; }
+
+/* Wide width: two columns. @container looks at the width of the portfolio
+   itself, not the screen. */
+@container (min-width: 440px) {
+  .tpl-modern .portfolio-body {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 0;
+    max-width: none;
+    min-height: 480px;
+    padding: 0;
+  }
+
+  .tpl-modern .pf-sidebar,
+  .tpl-modern .pf-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px 20px;
+  }
+
+  .tpl-modern .pf-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+
+  .tpl-modern .pf-contact-list { flex-direction: column; }
+}
+
+/* Full page: more room for both columns */
+@container (min-width: 900px) {
+  .tpl-modern .portfolio-body { grid-template-columns: 280px minmax(0, 1fr); }
+
+  .tpl-modern .pf-sidebar { padding: 48px 32px; }
+
+  .tpl-modern .pf-content {
+    max-width: 960px;
+    padding: 48px;
+  }
+}
+
+/* Only the downloaded file has the portfolio directly inside <body>. There the
+   sidebar fills the whole window. */
+@media screen {
+  body > .tpl-modern .portfolio-body { min-height: 100vh; }
+}

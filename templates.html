@@ -33,60 +33,28 @@
 
   <main id="main" class="container">
     <h1>Choose a template</h1>
-    <p class="lead">Pick how your portfolio will look. You can change it later.</p>
+    <p class="lead">Pick how your portfolio will look. You can change it later, and your details stay the same.</p>
 
-    <!-- Each card is a real <button>, so Tab, Enter and Space work by themselves.
-         data-template is the value we save. js/templates.js sets aria-pressed.
-         data-theme on a thumbnail fixes its colours, so each thumbnail looks the
-         same whether the site is in light or dark mode. -->
-    <div class="card-grid" role="group" aria-label="Templates">
-      <button type="button" class="card template-card" data-template="minimal" aria-pressed="false">
-        <span class="thumb thumb-minimal" data-theme="light" aria-hidden="true">
-          <span class="thumb-photo"></span>
-          <span class="thumb-line thumb-title"></span>
-          <span class="thumb-line"></span>
-          <span class="thumb-line"></span>
-        </span>
-        <span class="template-name">Minimal</span>
-        <span class="template-text">Clean and simple, with everything in one column.</span>
-        <span class="template-check" aria-hidden="true">&#10003;</span>
-      </button>
+    <!-- js/templates.js adds the filter chips and the cards, using the list in
+         js/template-registry.js. A new template needs no change here. -->
+    <div class="gallery-tools">
+      <div class="gallery-search">
+        <label for="template-search">Search by name</label>
+        <input id="template-search" class="input" type="search" autocomplete="off">
+      </div>
+      <div id="category-filters" class="chip-list" role="group" aria-label="Filter by category"></div>
+    </div>
 
-      <button type="button" class="card template-card" data-template="modern" aria-pressed="false">
-        <span class="thumb thumb-modern" data-theme="light" aria-hidden="true">
-          <span class="thumb-sidebar">
-            <span class="thumb-photo"></span>
-            <span class="thumb-line"></span>
-            <span class="thumb-line"></span>
-          </span>
-          <span class="thumb-content">
-            <span class="thumb-line thumb-title"></span>
-            <span class="thumb-line"></span>
-            <span class="thumb-boxes">
-              <span class="thumb-box"></span>
-              <span class="thumb-box"></span>
-            </span>
-          </span>
-        </span>
-        <span class="template-name">Modern</span>
-        <span class="template-text">Photo and contact on the side, your work on the right.</span>
-        <span class="template-check" aria-hidden="true">&#10003;</span>
-      </button>
+    <div class="gallery-status">
+      <p>Current template: <strong id="current-template"></strong></p>
+      <p id="gallery-count" role="status"></p>
+    </div>
 
-      <button type="button" class="card template-card" data-template="dark" aria-pressed="false">
-        <span class="thumb thumb-dark" data-theme="dark" aria-hidden="true">
-          <span class="thumb-photo"></span>
-          <span class="thumb-line thumb-title"></span>
-          <span class="thumb-line"></span>
-          <span class="thumb-boxes">
-            <span class="thumb-box"></span>
-            <span class="thumb-box"></span>
-          </span>
-        </span>
-        <span class="template-name">Dark</span>
-        <span class="template-text">Light text on a dark background.</span>
-        <span class="template-check" aria-hidden="true">&#10003;</span>
-      </button>
+    <ul id="template-grid" class="template-grid" aria-label="Templates"></ul>
+
+    <div id="gallery-empty" class="gallery-empty" hidden>
+      <p>No templates match. Try another name or category.</p>
+      <button type="button" id="clear-filters" class="btn-secondary">Show all templates</button>
     </div>
 
     <div class="button-row page-actions">
@@ -95,12 +63,22 @@
 
     <!-- <dialog> is built into the browser: it keeps keyboard focus inside,
          closes with Esc and returns focus to the card afterwards. -->
-    <dialog id="change-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
-      <h2 id="dialog-title">Change template?</h2>
-      <p id="dialog-text">Your details will stay safe.</p>
+    <dialog id="template-dialog" class="dialog template-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+      <div class="template-dialog-top">
+        <h2 id="dialog-title"></h2>
+        <span id="dialog-category" class="template-tag"></span>
+      </div>
+      <p id="dialog-text" class="template-text"></p>
+
+      <!-- tabindex="0" lets keyboard users scroll the preview with the arrow
+           keys. "inert" switches off the sample links inside it. -->
+      <div id="dialog-stage" class="dialog-stage" role="region" tabindex="0">
+        <div id="dialog-page" class="dialog-page" inert></div>
+      </div>
+
       <div class="button-row dialog-actions">
-        <button type="button" id="dialog-cancel" class="btn-secondary">Cancel</button>
-        <button type="button" id="dialog-change" class="btn-primary">Change</button>
+        <button type="button" id="dialog-close" class="btn-secondary">Close</button>
+        <button type="button" id="dialog-use" class="btn-primary">Use this template</button>
       </div>
     </dialog>
   </main>
@@ -113,6 +91,11 @@
   </footer>
 
   <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/portfolio-css.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/template-registry.js"></script>
+  <script src="js/sample-data.js"></script>
   <script src="js/templates.js"></script>
 </body>
 </html>

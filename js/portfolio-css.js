@@ -1,5 +1,6 @@
 /* ==========================================================================
-   portfolio-css.js - the styles of the user's portfolio, kept as text.
+   portfolio-css.js - the portfolio styles shared by ALL templates, kept as text.
+   Styles of one template are in templates/<id>.css.
 
    Why not in style.css? "Download HTML" must put these styles inside the
    downloaded file. When the site is opened by double-clicking index.html,
@@ -108,73 +109,7 @@ const PORTFOLIO_CSS = `
   list-style: none;
 }
 
-/* Minimal: centred header and extra white space */
-.portfolio-minimal .portfolio-body {
-  gap: 56px;
-  max-width: 640px;
-  padding: 56px 32px;
-}
-
-.portfolio-minimal .pf-photo {
-  margin: 0 auto -32px; /* keeps the photo close to the name */
-}
-
-.portfolio-minimal .pf-intro { text-align: center; }
-
-.portfolio-minimal .pf-heading {
-  padding: 0;
-  border: 0;
-}
-
-/* Dark: one column on the left. The colours come from data-theme="dark". */
-.portfolio-dark .pf-photo { margin-bottom: -12px; }
-
-/* Modern on a narrow width: ignore the two column boxes and stack everything,
-   with contact moved to the end */
-.portfolio-modern .pf-sidebar,
-.portfolio-modern .pf-content { display: contents; }
-
-.portfolio-modern .pf-contact { order: 1; }
-
-/* Modern on a wide width: sidebar left, content right */
-@container (min-width: 440px) {
-  .portfolio-modern .portfolio-body {
-    display: grid;
-    grid-template-columns: 170px minmax(0, 1fr);
-    gap: 0;
-    max-width: none;
-    min-height: 480px;
-    padding: 0;
-  }
-
-  .portfolio-modern .pf-sidebar,
-  .portfolio-modern .pf-content {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding: 32px 20px;
-  }
-
-  .portfolio-modern .pf-sidebar {
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-  }
-
-  .portfolio-modern .pf-contact-list { flex-direction: column; }
-}
-
-/* Modern on a full page: more room for both columns */
-@container (min-width: 900px) {
-  .portfolio-modern .portfolio-body { grid-template-columns: 280px minmax(0, 1fr); }
-
-  .portfolio-modern .pf-sidebar { padding: 48px 32px; }
-
-  .portfolio-modern .pf-content {
-    max-width: 960px;
-    padding: 48px;
-  }
-}
-
+/* Every template gets these print rules, so all of them make a clean PDF */
 @media print {
   .portfolio {
     /* Print background colours too, which the Dark template needs */
@@ -223,8 +158,4 @@ a { color: var(--accent); }
 }
 
 @page { margin: 12mm; }
-
-@media screen {
-  .portfolio-modern .portfolio-body { min-height: 100vh; }
-}
 `;
