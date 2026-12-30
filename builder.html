@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Builder | FolioCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,"> <!-- no icon file, so no "favicon not found" error -->
+  <!-- In <head> on purpose: applies the saved theme before the page is drawn -->
+  <script src="js/ui.js"></script>
+</head>
+<body class="builder-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared navbar: keep the same on every page. Only aria-current moves. -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="logo" href="index.html">FolioCraft</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="templates.html">Templates</a></li>
+          <li><a href="builder.html" aria-current="page">Builder</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="btn-secondary theme-toggle">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Build your portfolio</h1>
+
+    <div class="builder-top">
+      <!-- Profile strength: js/strength.js works out the number and the hint -->
+      <div class="strength">
+        <p class="strength-text"><strong>Profile strength</strong> <span id="strength-text"></span></p>
+        <div id="strength" class="progress-bar" role="progressbar" aria-label="Profile strength"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="strength-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="builder-tools">
+        <button type="button" id="shortcuts-button" class="link-button">Keyboard shortcuts</button>
+        <button type="button" id="undo-button" class="btn-secondary btn-small" title="Ctrl + Z" disabled>Undo</button>
+        <button type="button" id="start-over-button" class="btn-secondary btn-small">Start over</button>
+      </div>
+    </div>
+
+    <div class="builder-layout">
+      <!-- LEFT: the form.
+           data-section = the part of the portfolio object a step belongs to
+           data-key     = the property inside that part
+           data-check   = the rule from js/validation.js to use
+           "novalidate" turns off the browser's own messages, so ours are used. -->
+      <form id="builder-form" class="card builder-form" novalidate>
+
+        <!-- Progress: where am I, and how much is left? -->
+        <div class="step-top">
+          <span id="step-count" class="step-count">Step 1 of 5</span>
+          <span id="save-status" class="save-status"></span>
+        </div>
+        <div id="progress" class="progress-bar" role="progressbar" aria-label="Form progress"
+             aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <!-- Steps not reached yet are disabled by js/builder.js -->
+        <ol class="step-list">
+          <li><button type="button" class="step-button" data-go="1"><span class="step-dot" aria-hidden="true">1</span>Personal info</button></li>
+          <li><button type="button" class="step-button" data-go="2" disabled><span class="step-dot" aria-hidden="true">2</span>Skills</button></li>
+          <li><button type="button" class="step-button" data-go="3" disabled><span class="step-dot" aria-hidden="true">3</span>Projects</button></li>
+          <li><button type="button" class="step-button" data-go="4" disabled><span class="step-dot" aria-hidden="true">4</span>Education</button></li>
+          <li><button type="button" class="step-button" data-go="5" disabled><span class="step-dot" aria-hidden="true">5</span>Contact</button></li>
+        </ol>
+
+        <div class="form-notes">
+          <span>* required</span>
+          <span>Changes save automatically</span>
+          <span>Use the ? buttons for examples, or <a href="help.html">read the guide</a></span>
+        </div>
+
+        <div class="steps-area">
+
+          <!-- STEP 1: PERSONAL INFO -->
+          <section class="step" data-step="1" data-section="personal" aria-labelledby="step-title-1">
+            <h2 id="step-title-1" tabindex="-1">Personal info</h2>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="name">Full name <span class="required">*</span></label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for full name" aria-describedby="name-tip">?</button>
+                  <span class="tooltip-text" id="name-tip" role="tooltip">Example: Sara Ahmed</span>
+                </span>
+              </div>
+              <input class="input" type="text" id="name" data-key="name" data-check="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="error-text" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="title">Title</label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for title" aria-describedby="title-tip">?</button>
+                  <span class="tooltip-text" id="title-tip" role="tooltip">Example: Computer Science student</span>
+                </span>
+              </div>
+              <input class="input" type="text" id="title" data-key="title">
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="bio">About you</label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for about you" aria-describedby="bio-tip">?</button>
+                  <span class="tooltip-text" id="bio-tip" role="tooltip">Example: I enjoy making simple, useful websites. (Shift + Enter for a new line)</span>
+                </span>
+              </div>
+              <textarea class="input" id="bio" data-key="bio"></textarea>
+            </div>
+
+            <details class="more-options">
+              <summary>More options</summary>
+              <div class="field">
+                <div class="field-top">
+                  <label for="photoUrl">Photo link</label>
+                  <span class="tooltip">
+                    <button type="button" class="help-button" aria-label="Example for photo link" aria-describedby="photoUrl-tip">?</button>
+                    <span class="tooltip-text" id="photoUrl-tip" role="tooltip">Example: https://example.com/me.jpg</span>
+                  </span>
+                </div>
+                <input class="input" type="url" id="photoUrl" data-key="photoUrl" data-check="link" aria-describedby="photoUrl-error">
+                <p class="error-text" id="photoUrl-error"></p>
+              </div>
+            </details>
+          </section>
+
+          <!-- STEP 2: SKILLS -->
+          <section class="step" data-step="2" data-section="skills" aria-labelledby="step-title-2" hidden>
+            <h2 id="step-title-2" tabindex="-1">Skills</h2>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="skill-input">Add a skill</label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for skill" aria-describedby="skill-tip">?</button>
+                  <span class="tooltip-text" id="skill-tip" role="tooltip">Example: Photoshop. Press Enter to add it.</span>
+                </span>
+              </div>
+              <div class="input-with-button">
+                <input class="input" type="text" id="skill-input">
+                <button type="button" id="add-skill" class="btn-secondary">Add</button>
+              </div>
+            </div>
+
+            <h3 id="suggestions-title">Suggestions</h3>
+            <!-- Chips are created by js/builder.js -->
+            <div id="suggestions" class="chip-list" role="group" aria-labelledby="suggestions-title"></div>
+
+            <h3 id="skills-title">Your skills</h3>
+            <div id="chosen-skills" class="chip-list" role="group" aria-labelledby="skills-title"></div>
+          </section>
+
+          <!-- STEP 3: PROJECTS (entries are copied from #projects-template) -->
+          <section class="step" data-step="3" data-section="projects" aria-labelledby="step-title-3" hidden>
+            <h2 id="step-title-3" tabindex="-1">Projects</h2>
+            <div class="entry-list" id="projects-list"></div>
+            <button type="button" class="btn-secondary add-entry">+ Add another project</button>
+          </section>
+
+          <!-- STEP 4: EDUCATION (entries are copied from #education-template) -->
+          <section class="step" data-step="4" data-section="education" aria-labelledby="step-title-4" hidden>
+            <h2 id="step-title-4" tabindex="-1">Education</h2>
+            <div class="entry-list" id="education-list"></div>
+            <button type="button" class="btn-secondary add-entry">+ Add another education</button>
+          </section>
+
+          <!-- STEP 5: CONTACT -->
+          <section class="step" data-step="5" data-section="contact" aria-labelledby="step-title-5" hidden>
+            <h2 id="step-title-5" tabindex="-1">Contact</h2>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="email">Email</label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for email" aria-describedby="email-tip">?</button>
+                  <span class="tooltip-text" id="email-tip" role="tooltip">Example: sara@example.com</span>
+                </span>
+              </div>
+              <input class="input" type="email" id="email" data-key="email" data-check="email" autocomplete="email" aria-describedby="email-error">
+              <p class="error-text" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="linkedin">LinkedIn link</label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for LinkedIn link" aria-describedby="linkedin-tip">?</button>
+                  <span class="tooltip-text" id="linkedin-tip" role="tooltip">Example: https://linkedin.com/in/your-name</span>
+                </span>
+              </div>
+              <input class="input" type="url" id="linkedin" data-key="linkedin" data-check="link" aria-describedby="linkedin-error">
+              <p class="error-text" id="linkedin-error"></p>
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="github">GitHub link</label>
+                <span class="tooltip">
+                  <button type="button" class="help-button" aria-label="Example for GitHub link" aria-describedby="github-tip">?</button>
+                  <span class="tooltip-text" id="github-tip" role="tooltip">Example: https://github.com/your-name</span>
+                </span>
+              </div>
+              <input class="input" type="url" id="github" data-key="github" data-check="link" aria-describedby="github-error">
+              <p class="error-text" id="github-error"></p>
+            </div>
+
+            <details class="more-options">
+              <summary>More options</summary>
+              <div class="field">
+                <div class="field-top">
+                  <label for="phone">Phone</label>
+                  <span class="tooltip">
+                    <button type="button" class="help-button" aria-label="Example for phone" aria-describedby="phone-tip">?</button>
+                    <span class="tooltip-text" id="phone-tip" role="tooltip">Example: 03001234567 (numbers only)</span>
+                  </span>
+                </div>
+                <input class="input" type="tel" id="phone" data-key="phone" data-check="phone" autocomplete="tel" aria-describedby="phone-error">
+                <p class="error-text" id="phone-error"></p>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <!-- Back is disabled (not hidden) on step 1, so the buttons never move -->
+        <div class="wizard-nav">
+          <button type="button" id="back-button" class="btn-secondary" disabled>Back</button>
+          <button type="submit" id="next-button" class="btn-primary" title="Ctrl + Enter">Next</button>
+        </div>
+      </form>
+
+      <!-- RIGHT: live preview, drawn by renderPreview() in js/preview.js -->
+      <div class="preview-column">
+        <div class="preview-toolbar">
+          <h2>Live preview</h2>
+          <a href="templates.html">Change template</a>
+          <div class="chip-list preview-sizes" role="group" aria-label="Preview size">
+            <button type="button" class="chip chip-selected" data-size="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" class="chip" data-size="mobile" aria-pressed="false">Mobile</button>
+          </div>
+        </div>
+        <!-- tabindex="0" lets keyboard users focus the panel and scroll it -->
+        <section id="preview-panel" class="preview-panel" aria-label="Portfolio preview" tabindex="0"></section>
+      </div>
+    </div>
+
+    <!-- Both dialogs close with Esc and return focus by themselves -->
+    <dialog id="shortcuts-dialog" class="dialog" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <dl class="shortcut-list">
+        <div><dt><kbd>Enter</kbd></dt><dd>Next field</dd></div>
+        <div><dt><kbd>Shift</kbd> + <kbd>Enter</kbd></dt><dd>New line in a large text box</dd></div>
+        <div><dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>Next step</dd></div>
+        <div><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo the last change</dd></div>
+      </dl>
+      <div class="button-row dialog-actions">
+        <button type="button" id="shortcuts-close" class="btn-secondary">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="start-over-dialog" class="dialog" aria-labelledby="start-over-title" aria-describedby="start-over-text">
+      <h2 id="start-over-title">Start over?</h2>
+      <p id="start-over-text">This clears everything you typed and sets the template back to Minimal.</p>
+      <div class="button-row dialog-actions">
+        <button type="button" id="start-over-cancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="start-over-confirm" class="btn-primary">Start over</button>
+      </div>
+    </dialog>
+
+    <!-- A <template> is not shown. js/builder.js copies it for each entry and
+         gives the copy its own ids. -->
+    <template id="projects-template">
+      <div class="entry" role="group">
+        <div class="entry-top">
+          <h3 class="entry-title"></h3>
+          <button type="button" class="btn-secondary btn-small delete-entry">Delete</button>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label>Project name</label>
+            <span class="tooltip">
+              <button type="button" class="help-button" aria-label="Example for project name">?</button>
+              <span class="tooltip-text" role="tooltip">Example: Library website</span>
+            </span>
+          </div>
+          <input class="input" type="text" data-key="title">
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label>Description</label>
+            <span class="tooltip">
+              <button type="button" class="help-button" aria-label="Example for description">?</button>
+              <span class="tooltip-text" role="tooltip">Example: A site where students can search and reserve books. (Shift + Enter for a new line)</span>
+            </span>
+          </div>
+          <textarea class="input" data-key="description"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label>Link</label>
+            <span class="tooltip">
+              <button type="button" class="help-button" aria-label="Example for project link">?</button>
+              <span class="tooltip-text" role="tooltip">Example: https://github.com/your-name/library</span>
+            </span>
+          </div>
+          <input class="input" type="url" data-key="link" data-check="link">
+          <p class="error-text"></p>
+        </div>
+      </div>
+    </template>
+
+    <template id="education-template">
+      <div class="entry" role="group">
+        <div class="entry-top">
+          <h3 class="entry-title"></h3>
+          <button type="button" class="btn-secondary btn-small delete-entry">Delete</button>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label>Degree</label>
+            <span class="tooltip">
+              <button type="button" class="help-button" aria-label="Example for degree">?</button>
+              <span class="tooltip-text" role="tooltip">Example: BS Computer Science</span>
+            </span>
+          </div>
+          <input class="input" type="text" data-key="degree">
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label>School</label>
+            <span class="tooltip">
+              <button type="button" class="help-button" aria-label="Example for school">?</button>
+              <span class="tooltip-text" role="tooltip">Example: City University</span>
+            </span>
+          </div>
+          <input class="input" type="text" data-key="institute">
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label>Year</label>
+            <span class="tooltip">
+              <button type="button" class="help-button" aria-label="Example for year">?</button>
+              <span class="tooltip-text" role="tooltip">Example: 2023 - 2027</span>
+            </span>
+          </div>
+          <input class="input" type="text" data-key="year">
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <!-- Shared footer: keep the same on every page -->
+  <footer class="footer">
+    <div class="container">
+      <p>FolioCraft, a student portfolio builder made for an HCI course.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/portfolio-css.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/strength.js"></script>
+  <script src="js/builder.js"></script>
+</body>
+</html>

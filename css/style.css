@@ -1,0 +1,1058 @@
+/* ==========================================================================
+   FolioCraft - shared styles ("Minimal mono" theme)
+   1. Theme variables   2. Base   3. Layout    4. Navbar and footer
+   5. Buttons           6. Cards  7. Forms     8. Chips
+   9. Tooltip          10. Toast 11. Progress 12. Home page
+  13. Template cards   14. Dialog             15. Builder
+  16. Preview, Help    17. Mobile             18. Print
+   ========================================================================== */
+
+/* 1. THEME VARIABLES -------------------------------------------------------
+   Every colour in the project comes from here. Dark mode only changes the
+   values, so no other rule has to be written twice.
+   data-theme normally sits on <html>, but it also works on a single element:
+   the template thumbnails use it to keep their own colours. */
+:root,
+[data-theme="light"] {
+  --primary: #111827;
+  --text: #111827;
+  --text-muted: #6B7280;
+  --accent: #2563EB;
+  --bg: #FFFFFF;
+  --surface: #F9FAFB;
+  --border: #E5E7EB;
+
+  /* Status colours are the same in both modes */
+  --success: #16A34A;
+  --error: #DC2626;
+  --warning: #F59E0B;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --primary: #F9FAFB;
+  --text: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --accent: #60A5FA;
+  --bg: #111827;
+  --surface: #1F2937;
+  --border: #374151;
+
+  color-scheme: dark; /* also makes scrollbars and form controls dark */
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding and border count inside the width */
+}
+
+/* Without this, a class such as display: flex would show a hidden element */
+[hidden] { display: none !important; }
+
+/* Stops the sticky navbar from covering a control that gets keyboard focus */
+html { scroll-padding-top: 120px; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;           /* column layout keeps the footer at the bottom */
+  flex-direction: column;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; }
+
+p { margin: 0 0 16px; }
+
+a { color: var(--accent); }
+
+img { max-width: 100%; }
+
+/* One focus ring for every control, so keyboard users always see where they are */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 3. LAYOUT ---------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+main {
+  flex: 1; /* take all free space, pushing the footer down */
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.lead {
+  max-width: 640px;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Lets keyboard users jump over the navbar. Off screen until focused. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 30;
+  padding: 8px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.skip-link:focus { top: 8px; }
+
+/* 4. NAVBAR AND FOOTER ----------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 10px 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+/* Current page: colour AND underline, so it does not rely on colour alone */
+.nav-links a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.theme-toggle { margin-left: auto; } /* push to the right edge */
+
+.footer {
+  padding: 24px 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.footer p { margin: 0; }
+
+/* 5. BUTTONS --------------------------------------------------------------- */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px; /* comfortable touch target */
+  padding: 8px 20px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: var(--bg);
+  background: var(--primary);
+}
+
+.btn-primary:hover { opacity: 0.88; }
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--text-muted); /* --border is too pale to look clickable */
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--text);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 6. CARDS ----------------------------------------------------------------- */
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* 7. FORMS ----------------------------------------------------------------- */
+.input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  /* Muted text colour, not --border, so the field edge is easy to see */
+  border: 1px solid var(--text-muted);
+  border-radius: 8px;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+textarea.input {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Use together with .input:  class="input input-error" */
+.input-error { border-color: var(--error); }
+
+/* Message under a field. The symbol means it does not rely on colour alone. */
+.error-text {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--error);
+}
+
+.error-text:not(:empty)::before {
+  content: "\26A0\00A0"; /* warning sign + space */
+  color: var(--error);
+}
+
+/* Red text is hard to read on a dark background (contrast about 3:1), so in
+   dark mode only the symbol and the field border stay red */
+[data-theme="dark"] .error-text,
+[data-theme="dark"] .required { color: var(--text); }
+
+/* 8. CHIPS ----------------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Clickable chips get a stronger border than chips that only show text */
+button.chip {
+  border-color: var(--text-muted);
+  cursor: pointer;
+}
+
+button.chip:hover { border-color: var(--text); }
+
+/* Use together with .chip:  class="chip chip-selected" */
+.chip-selected,
+button.chip-selected,
+button.chip-selected:hover {
+  font-weight: 600;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.chip-selected::before { content: "\2713"; } /* tick mark */
+
+/* 9. TOOLTIP ----------------------------------------------------------------
+   <span class="tooltip">
+     <button aria-describedby="tip1">?</button>
+     <span class="tooltip-text" id="tip1" role="tooltip">Help text</span>
+   </span>
+   Appears on mouse hover and on keyboard focus. */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--bg);
+  background: var(--primary);
+  border-radius: 8px;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+
+.tooltip:hover .tooltip-text,
+.tooltip:focus-within .tooltip-text {
+  visibility: visible;
+}
+
+/* 10. TOAST ----------------------------------------------------------------
+   Built by showToast() in js/ui.js */
+.toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  left: 16px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* the empty area must not block clicks */
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  padding: 12px 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--text-muted);
+  border-radius: 8px;
+  pointer-events: auto;
+}
+
+.toast-success { border-left-color: var(--success); }
+.toast-error { border-left-color: var(--error); }
+.toast-warning { border-left-color: var(--warning); }
+
+.toast-icon { font-weight: 700; }
+
+.toast-message { overflow-wrap: anywhere; }
+
+.toast-action,
+.toast-close {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.toast-action {
+  color: var(--accent); /* styled as a link */
+  text-decoration: underline;
+}
+
+.toast-close { color: var(--text-muted); }
+
+/* 11. PROGRESS BAR ----------------------------------------------------------
+   <div class="progress-bar" role="progressbar" aria-label="Portfolio progress"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+     <div class="progress-bar-fill" style="width: 40%"></div>
+   </div> */
+.progress-bar {
+  height: 8px;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 8px;
+}
+
+.progress-bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+/* Equal cards in a row. They wrap by themselves when the screen is narrow. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 12. HOME PAGE ------------------------------------------------------------ */
+.hero {
+  padding: 48px 0 80px;
+  text-align: center;
+}
+
+.hero h1 { font-size: 2.75rem; }
+
+.hero .lead {
+  margin: 0 auto 32px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+.card-grid .card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* 13. TEMPLATE CARDS ------------------------------------------------------- */
+.template-card {
+  position: relative; /* the check icon is placed inside this card */
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.template-card:hover { border-color: var(--text-muted); }
+
+.template-card[aria-pressed="true"] { border-color: var(--accent); }
+
+.template-name {
+  margin-top: 16px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.template-text { color: var(--text-muted); }
+
+.template-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none; /* only shown on the selected card */
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.template-card[aria-pressed="true"] .template-check { display: flex; }
+
+/* Thumbnails: tiny page drawings made from plain boxes */
+.thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 160px;
+  padding: 20px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.thumb-photo {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: var(--text-muted);
+  border-radius: 50%;
+}
+
+.thumb-line {
+  flex-shrink: 0;
+  width: 80%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 8px;
+}
+
+.thumb-title {
+  width: 45%;
+  height: 10px;
+  background: var(--primary);
+}
+
+.thumb-boxes {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.thumb-box {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Minimal: everything centred in one column */
+.thumb-minimal {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modern: a sidebar on the left, content on the right */
+.thumb-modern {
+  flex-direction: row;
+  gap: 0;
+  padding: 0;
+}
+
+.thumb-sidebar,
+.thumb-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 12px;
+}
+
+.thumb-sidebar {
+  width: 32%;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.thumb-content { flex: 1; }
+
+.page-actions {
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+
+/* 14. DIALOG --------------------------------------------------------------- */
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 24px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: 12px;
+}
+
+/* Fades the page behind the dialog */
+.dialog::backdrop {
+  background: var(--bg);
+  opacity: 0.8;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* 15. BUILDER -------------------------------------------------------------- */
+.builder-layout {
+  display: grid;
+  grid-template-columns: 45% minmax(0, 1fr); /* form, then preview */
+  gap: 24px;
+  align-items: start;
+}
+
+.builder-form { padding-bottom: 0; } /* .wizard-nav adds its own space */
+
+.preview-column {
+  position: sticky; /* stays in view while a long form scrolls */
+  top: 88px;
+}
+
+.preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 40px;
+  margin-bottom: 12px;
+}
+
+.preview-toolbar h2 { margin: 0; }
+
+.preview-panel {
+  display: flex; /* lets a short portfolio fill the whole panel */
+  flex-direction: column;
+  width: 100%;
+  min-height: 320px;
+  max-height: calc(100vh - 170px); /* fits the screen, then scrolls inside */
+  margin: 0 auto;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Added by the Mobile button: about the width of a phone */
+.preview-mobile { max-width: 360px; }
+
+/* Strength meter on the left, tools on the right, above both columns */
+.builder-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.strength { flex: 1 1 300px; }
+
+.strength-text { margin-bottom: 8px; }
+
+.builder-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* A button that looks like a link, for actions that open something here */
+.link-button {
+  min-height: 36px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--accent);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.shortcut-list { margin: 0; }
+
+.shortcut-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.shortcut-list dt { white-space: nowrap; }
+
+.shortcut-list dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+kbd {
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Step list */
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.step-count { font-weight: 600; }
+
+/* "Saved" is invisible until js/builder.js adds the second class */
+.save-status {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.save-status-visible { opacity: 1; }
+
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.step-button:hover:not(:disabled) { text-decoration: underline; }
+
+.step-button:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.step-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.step-done .step-dot { border-color: var(--text); }
+
+.step-button[aria-current="step"] {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.step-button[aria-current="step"] .step-dot { border-color: var(--accent); }
+
+.form-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* A minimum height, so Back and Next stay put when a step is short */
+.steps-area { min-height: 480px; }
+
+/* The step heading gets focus from code only, so it needs no focus ring */
+.step h2:focus { outline: none; }
+
+.step h3 { margin-top: 16px; }
+
+/* Fields */
+.field { margin-bottom: 16px; }
+
+.field-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.field-top label { font-weight: 500; }
+
+.required { color: var(--error); }
+
+/* Always keep one line free for the message. Otherwise the page would jump
+   when an error appears, and a click on Next could miss the button. */
+.field .error-text { min-height: 1.6em; }
+
+/* Keeps a focused control clear of the Back/Next bar at the bottom */
+.step .input,
+.step button,
+.step summary { scroll-margin-bottom: 120px; }
+
+.help-button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+  cursor: help;
+}
+
+/* Start at the "?" instead of centring, so it is not cut off at the left edge */
+.field .tooltip-text {
+  left: -8px;
+  overflow-wrap: anywhere;
+  transform: none;
+}
+
+.input-with-button {
+  display: flex;
+  gap: 8px;
+}
+
+.more-options summary {
+  padding: 8px 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-text {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* One project or education entry */
+.entry {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.step .entry-title { margin: 0; }
+
+.btn-small {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+}
+
+/* Back left, Next right. Sticks to the bottom of the screen on long steps. */
+.wizard-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 16px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* Lift toasts above the Back/Next bar so they never cover it */
+.builder-page .toast-container { bottom: 96px; }
+
+@media (max-width: 900px) {
+  .builder-layout { grid-template-columns: minmax(0, 1fr); } /* stack */
+
+  .preview-column { position: static; }
+
+  .preview-panel { max-height: none; }
+}
+
+/* The portfolio's own styles are in js/portfolio-css.js, because the downloaded
+   HTML file needs a copy of them. */
+
+/* 16. PREVIEW PAGE AND HELP ------------------------------------------------ */
+.preview-page main { padding: 0; } /* the portfolio uses the full width */
+
+.preview-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.preview-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.preview-bar h1 {
+  margin: 0 auto 0 12px; /* pushes the download buttons to the right */
+  font-size: 1.125rem;
+}
+
+.preview-hint {
+  width: 100%; /* its own line under the buttons */
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.guide,
+.faq {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.guide { padding-left: 24px; }
+
+.guide li { margin-bottom: 16px; }
+
+.guide li::marker { font-weight: 600; }
+
+.guide h3 { margin-bottom: 4px; }
+
+.guide p,
+.faq p { margin: 0; }
+
+.faq details {
+  margin-bottom: 12px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.faq summary {
+  padding: 14px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq details p { padding-bottom: 16px; }
+
+/* 17. MOBILE ----------------------------------------------------------------
+   The links move to their own row. They stay visible instead of hiding in a
+   menu, which supports "recognition rather than recall". */
+@media (max-width: 640px) {
+  h1 { font-size: 1.625rem; }
+
+  .hero { padding: 16px 0 48px; }
+
+  .hero h1 { font-size: 2rem; }
+
+  .builder-form {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .step-button { font-size: 0.6875rem; }
+
+  /* A phone screen is already phone width, so the buttons would do nothing */
+  .preview-sizes { display: none; }
+
+  .field .tooltip-text { max-width: 160px; }
+
+  .container { padding: 0 16px; }
+
+  main {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .navbar-inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 8px;
+  }
+
+  .navbar nav {
+    order: 3; /* after the logo and the toggle */
+    width: 100%;
+  }
+
+  .nav-links { justify-content: space-between; }
+
+  .nav-links a { padding: 10px 8px; }
+}
+
+/* Respect users who ask their device for less animation */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* 18. PRINT ------------------------------------------------------------------
+   Used by "Download PDF": hide the website, so only the portfolio is printed */
+@page { margin: 12mm; }
+
+@media print {
+  .navbar,
+  .footer,
+  .skip-link,
+  .preview-bar,
+  .toast-container { display: none !important; }
+
+  body {
+    display: block; /* a simple layout splits across pages more reliably */
+    min-height: 0;
+    background: none;
+  }
+}

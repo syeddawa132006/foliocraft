@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Templates | FolioCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,"> <!-- no icon file, so no "favicon not found" error -->
+  <!-- In <head> on purpose: applies the saved theme before the page is drawn -->
+  <script src="js/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared navbar: keep the same on every page. Only aria-current moves. -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="logo" href="index.html">FolioCraft</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="templates.html" aria-current="page">Templates</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="btn-secondary theme-toggle">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Choose a template</h1>
+    <p class="lead">Pick how your portfolio will look. You can change it later.</p>
+
+    <!-- Each card is a real <button>, so Tab, Enter and Space work by themselves.
+         data-template is the value we save. js/templates.js sets aria-pressed.
+         data-theme on a thumbnail fixes its colours, so each thumbnail looks the
+         same whether the site is in light or dark mode. -->
+    <div class="card-grid" role="group" aria-label="Templates">
+      <button type="button" class="card template-card" data-template="minimal" aria-pressed="false">
+        <span class="thumb thumb-minimal" data-theme="light" aria-hidden="true">
+          <span class="thumb-photo"></span>
+          <span class="thumb-line thumb-title"></span>
+          <span class="thumb-line"></span>
+          <span class="thumb-line"></span>
+        </span>
+        <span class="template-name">Minimal</span>
+        <span class="template-text">Clean and simple, with everything in one column.</span>
+        <span class="template-check" aria-hidden="true">&#10003;</span>
+      </button>
+
+      <button type="button" class="card template-card" data-template="modern" aria-pressed="false">
+        <span class="thumb thumb-modern" data-theme="light" aria-hidden="true">
+          <span class="thumb-sidebar">
+            <span class="thumb-photo"></span>
+            <span class="thumb-line"></span>
+            <span class="thumb-line"></span>
+          </span>
+          <span class="thumb-content">
+            <span class="thumb-line thumb-title"></span>
+            <span class="thumb-line"></span>
+            <span class="thumb-boxes">
+              <span class="thumb-box"></span>
+              <span class="thumb-box"></span>
+            </span>
+          </span>
+        </span>
+        <span class="template-name">Modern</span>
+        <span class="template-text">Photo and contact on the side, your work on the right.</span>
+        <span class="template-check" aria-hidden="true">&#10003;</span>
+      </button>
+
+      <button type="button" class="card template-card" data-template="dark" aria-pressed="false">
+        <span class="thumb thumb-dark" data-theme="dark" aria-hidden="true">
+          <span class="thumb-photo"></span>
+          <span class="thumb-line thumb-title"></span>
+          <span class="thumb-line"></span>
+          <span class="thumb-boxes">
+            <span class="thumb-box"></span>
+            <span class="thumb-box"></span>
+          </span>
+        </span>
+        <span class="template-name">Dark</span>
+        <span class="template-text">Light text on a dark background.</span>
+        <span class="template-check" aria-hidden="true">&#10003;</span>
+      </button>
+    </div>
+
+    <div class="button-row page-actions">
+      <a class="btn-primary" href="builder.html">Continue</a>
+    </div>
+
+    <!-- <dialog> is built into the browser: it keeps keyboard focus inside,
+         closes with Esc and returns focus to the card afterwards. -->
+    <dialog id="change-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+      <h2 id="dialog-title">Change template?</h2>
+      <p id="dialog-text">Your details will stay safe.</p>
+      <div class="button-row dialog-actions">
+        <button type="button" id="dialog-cancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="dialog-change" class="btn-primary">Change</button>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- Shared footer: keep the same on every page -->
+  <footer class="footer">
+    <div class="container">
+      <p>FolioCraft, a student portfolio builder made for an HCI course.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/templates.js"></script>
+</body>
+</html>

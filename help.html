@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help | FolioCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,"> <!-- no icon file, so no "favicon not found" error -->
+  <!-- In <head> on purpose: applies the saved theme before the page is drawn -->
+  <script src="js/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared navbar: keep the same on every page. Only aria-current moves. -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="logo" href="index.html">FolioCraft</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="templates.html">Templates</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="help.html" aria-current="page">Help</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="btn-secondary theme-toggle">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Help</h1>
+    <p class="lead">Learn how to build your portfolio, step by step.</p>
+
+    <h2>How it works</h2>
+    <ol class="guide">
+      <li>
+        <h3>Choose a template</h3>
+        <p>Open <a href="templates.html">Templates</a> and pick Minimal, Modern or Dark.</p>
+      </li>
+      <li>
+        <h3>Fill the form</h3>
+        <p>The <a href="builder.html">Builder</a> has 5 short steps. Only your name is required.</p>
+      </li>
+      <li>
+        <h3>Watch the live preview</h3>
+        <p>Your portfolio updates as you type. Try the Desktop and Mobile sizes on a computer.</p>
+      </li>
+      <li>
+        <h3>Check the full page</h3>
+        <p>Choose Preview on the last step. To change something, choose Back to editor.</p>
+      </li>
+      <li>
+        <h3>Download it</h3>
+        <p>Choose Download PDF or Download HTML at the top of the preview page.</p>
+      </li>
+    </ol>
+
+    <h2>Common questions</h2>
+    <!-- <details> opens and closes without JavaScript and works with the keyboard -->
+    <div class="faq">
+      <details>
+        <summary>Where is my work saved?</summary>
+        <p>In this browser, on this device. It is saved after every change. You will not see it on another device, and clearing your browser data deletes it, so download a copy when you finish.</p>
+      </details>
+      <details>
+        <summary>Can I change the template later?</summary>
+        <p>Yes. Pick another one on the <a href="templates.html">Templates</a> page. Your details stay the same.</p>
+      </details>
+      <details>
+        <summary>I deleted something by mistake. Can I get it back?</summary>
+        <p>Yes. Choose Undo at the top of the builder or press Ctrl + Z. You can go back up to 20 changes, as long as you have not left or refreshed the page.</p>
+      </details>
+      <details>
+        <summary>Why can I not go to the next step?</summary>
+        <p>A field needs fixing. Look for the red message under it. For example, a link must start with http:// or https://, and a phone number can only have numbers.</p>
+      </details>
+      <details>
+        <summary>Should I download the PDF or the HTML file?</summary>
+        <p>Use PDF to email or print your portfolio: in the print window, choose "Save as PDF". Use HTML to put it online as a web page. If you added a photo link, the HTML file needs the internet to show the photo.</p>
+      </details>
+    </div>
+
+    <!-- Bottom right, like Continue on Templates and Next in the builder -->
+    <div class="button-row page-actions">
+      <a class="btn-primary" href="builder.html">Open the builder</a>
+    </div>
+  </main>
+
+  <!-- Shared footer: keep the same on every page -->
+  <footer class="footer">
+    <div class="container">
+      <p>FolioCraft, a student portfolio builder made for an HCI course.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+</body>
+</html>
