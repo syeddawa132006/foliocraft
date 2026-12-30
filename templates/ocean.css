@@ -3,6 +3,10 @@
    After a change here, update cssCopy in ocean.js too. */
 
 .tpl-ocean {
+  --header-start: #1D4ED8;
+  --header-end: #0F766E;
+  --chip-text: #FFFFFF;
+
   --primary: #0F766E;
   --text: #0F2A43;
   --text-muted: #475569;
@@ -19,7 +23,7 @@
   padding: 0;
 }
 
-/* White text passes AA on every part of this gradient (at least 5.4:1).
+/* White text passes AA on this gradient in every variant (at least 5.3:1).
    Changing the variables here recolours everything inside the header. */
 .tpl-ocean .pf-header {
   --text: #FFFFFF;
@@ -31,7 +35,7 @@
   /* On wide pages the side space grows, to line up with the text below */
   padding: 40px max(24px, calc(50% - 416px));
   color: var(--text);
-  background: linear-gradient(120deg, #1D4ED8, #0F766E);
+  background: linear-gradient(120deg, var(--header-start), var(--header-end));
   border-radius: 0 0 32px 32px;
 }
 
@@ -63,7 +67,7 @@
 }
 
 .tpl-ocean .chip {
-  color: #FFFFFF;
+  color: var(--chip-text);
   background: var(--accent);
   border-color: var(--accent);
   border-radius: 999px;

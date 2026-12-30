@@ -6,7 +6,28 @@ registerTemplate({
   name: "Royal",
   category: "Professional",
   description: "Deep purple and gold with serif headings, like a formal CV.",
-  colors: ["#2E1A47", "#E3C16F", "#5B2A91", "#FFFDF8"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "purple", name: "Purple", swatch: ["#2E1A47", "#E3C16F"], colors: {} },
+    {
+      id: "emerald", name: "Emerald", swatch: ["#0F3D2E", "#E3C16F"],
+      colors: {
+        "--header-bg": "#0F3D2E",
+        "--primary": "#0F3D2E", "--text": "#1B2B24", "--text-muted": "#56655B", "--accent": "#166534",
+        "--bg": "#FDFEFB", "--surface": "#F3F7F1"
+      }
+    },
+    {
+      id: "burgundy", name: "Burgundy", swatch: ["#4A1020", "#E8C98A"],
+      colors: {
+        "--header-bg": "#4A1020", "--header-gold": "#E8C98A",
+        "--primary": "#4A1020", "--text": "#2E1A1F", "--text-muted": "#70565B", "--accent": "#8B1E3F",
+        "--bg": "#FFFCFA", "--surface": "#FAF3F0", "--border": "#DDC49A"
+      }
+    }
+  ],
 
   // An extra Google font, also added to the downloaded HTML file
   fontUrl: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap",
@@ -32,6 +53,9 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-royal {
+  --header-bg: #2E1A47;
+  --header-gold: #E3C16F;
+
   --primary: #2E1A47;
   --text: #2B2038;
   --text-muted: #665A75;
@@ -54,9 +78,9 @@ registerTemplate({
 
 .tpl-royal .pf-header {
   --text: #FFFFFF;
-  --text-muted: #E3C16F;
-  --surface: #2E1A47;
-  --border: #E3C16F;
+  --text-muted: var(--header-gold);
+  --surface: var(--header-bg);
+  --border: var(--header-gold);
 
   display: flex;
   flex-direction: column;
@@ -65,7 +89,7 @@ registerTemplate({
   padding: 48px 24px;
   text-align: center;
   color: var(--text);
-  background: #2E1A47;
+  background: var(--header-bg);
   border-bottom: 4px double var(--border);
 }
 

@@ -4,6 +4,12 @@
    After a change here, update cssCopy in forest.js too. */
 
 .tpl-forest {
+  --side-bg: #1F3D2B;
+  --side-surface: #2C5039;
+  --side-border: #5E7F68;
+  --side-text: #F1F5EC;
+  --side-link: #D3E4C8;
+
   --primary: #1F3D2B;
   --text: #22301F;
   --text-muted: #55624F;
@@ -32,12 +38,12 @@
 
 /* Changing the variables here recolours everything inside the sidebar */
 .tpl-forest .pf-sidebar {
-  --text: #F1F5EC;
-  --text-muted: #D3E4C8;
-  --accent: #D3E4C8;
-  --bg: #1F3D2B;
-  --surface: #2C5039;
-  --border: #5E7F68;
+  --text: var(--side-text);
+  --text-muted: var(--side-link);
+  --accent: var(--side-link);
+  --bg: var(--side-bg);
+  --surface: var(--side-surface);
+  --border: var(--side-border);
 
   display: flex;
   flex-direction: column;

@@ -6,7 +6,20 @@ registerTemplate({
   name: "Corporate",
   category: "Professional",
   description: "A classic, plain CV. Best for job applications.",
-  colors: ["#1E3A5F", "#4B5563", "#CBD5E1", "#FFFFFF"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "navy", name: "Navy", swatch: ["#1E3A5F", "#CBD5E1"], colors: {} },
+    {
+      id: "graphite", name: "Graphite", swatch: ["#1F2937", "#D1D5DB"],
+      colors: { "--primary": "#1F2937", "--text": "#111827", "--accent": "#1F2937", "--border": "#D1D5DB" }
+    },
+    {
+      id: "burgundy", name: "Burgundy", swatch: ["#7A1F35", "#E3CFD4"],
+      colors: { "--primary": "#7A1F35", "--accent": "#7A1F35", "--border": "#E3CFD4" }
+    }
+  ],
 
   // Returns the portfolio as one element. Empty sections are left out.
   render: function (data) {

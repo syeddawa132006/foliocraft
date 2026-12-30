@@ -5,7 +5,7 @@
    After a change here, update cssCopy in neon.js too. */
 
 .tpl-neon {
-  --neon-green: #39FF14;
+  --neon: #39FF14;
 
   --primary: #39FF14;
   --text: #E6EDF3;
@@ -36,7 +36,7 @@
   gap: 20px;
   padding: 60px 24px 24px; /* room for the title bar */
   background: var(--surface);
-  border: 1px solid var(--neon-green);
+  border: 1px solid var(--neon);
   border-radius: 10px;
 }
 
@@ -72,7 +72,7 @@
 
 .tpl-neon .pf-name {
   font-size: 1.875rem;
-  color: var(--neon-green);
+  color: var(--neon);
 }
 
 .tpl-neon .pf-title { color: var(--accent); }
@@ -124,7 +124,7 @@
 
 .tpl-neon .pf-project::before { content: "project-" counter(project) ".js"; }
 
-.tpl-neon .pf-item-title { color: var(--neon-green); }
+.tpl-neon .pf-item-title { color: var(--neon); }
 
 /* Terminal tags */
 .tpl-neon .chip {
@@ -132,14 +132,14 @@
   padding: 4px 10px;
   color: var(--text);
   background: var(--surface);
-  border-color: var(--neon-green);
+  border-color: var(--neon);
   border-radius: 4px;
 }
 
 .tpl-neon .chip::before {
   content: ">";
   margin-right: 8px;
-  color: var(--neon-green);
+  color: var(--neon);
 }
 
 .tpl-neon .pf-contact-list { flex-direction: column; }

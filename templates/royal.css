@@ -5,6 +5,9 @@
    After a change here, update cssCopy in royal.js too. */
 
 .tpl-royal {
+  --header-bg: #2E1A47;
+  --header-gold: #E3C16F;
+
   --primary: #2E1A47;
   --text: #2B2038;
   --text-muted: #665A75;
@@ -29,9 +32,9 @@
 /* Changing the variables here recolours everything inside the header */
 .tpl-royal .pf-header {
   --text: #FFFFFF;
-  --text-muted: #E3C16F;
-  --surface: #2E1A47;
-  --border: #E3C16F;
+  --text-muted: var(--header-gold);
+  --surface: var(--header-bg);
+  --border: var(--header-gold);
 
   display: flex;
   flex-direction: column;
@@ -40,7 +43,7 @@
   padding: 48px 24px;
   text-align: center;
   color: var(--text);
-  background: #2E1A47;
+  background: var(--header-bg);
   border-bottom: 4px double var(--border); /* two thin gold lines */
 }
 

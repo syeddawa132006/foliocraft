@@ -4,6 +4,9 @@
    After a change here, update cssCopy in sunset.js too. */
 
 .tpl-sunset {
+  --banner-start: #FB923C;
+  --banner-end: #EC4899;
+
   --primary: #431407;
   --text: #431407;
   --text-muted: #7C4A32;
@@ -23,7 +26,7 @@
    too hard to read. That lets the colours stay bright. */
 .tpl-sunset .pf-banner {
   height: 150px;
-  background: linear-gradient(100deg, #FB923C, #EC4899);
+  background: linear-gradient(100deg, var(--banner-start), var(--banner-end));
 }
 
 .tpl-sunset .pf-main {
@@ -81,7 +84,7 @@
 
 .tpl-sunset .pf-project {
   padding: 20px 24px;
-  border-left: 6px solid #FB923C;
+  border-left: 6px solid var(--banner-start);
 }
 
 /* Timeline: a line on the left, with a dot for each entry */

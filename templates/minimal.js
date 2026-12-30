@@ -6,7 +6,26 @@ registerTemplate({
   name: "Minimal",
   category: "Minimal",
   description: "Clean and simple, with everything in one column.",
-  colors: ["#FFFFFF", "#111827", "#6B7280", "#2563EB"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "classic", name: "Classic", swatch: ["#111827", "#2563EB"], colors: {} },
+    {
+      id: "sage", name: "Sage", swatch: ["#1C2B22", "#166534"],
+      colors: {
+        "--primary": "#166534", "--text": "#1C2B22", "--text-muted": "#56655B",
+        "--accent": "#166534", "--surface": "#F4F8F5", "--border": "#DCE7DF"
+      }
+    },
+    {
+      id: "rose", name: "Rose", swatch: ["#2A1519", "#BE123C"],
+      colors: {
+        "--primary": "#BE123C", "--text": "#2A1519", "--text-muted": "#70565B",
+        "--accent": "#BE123C", "--surface": "#FDF5F6", "--border": "#F3DDE1"
+      }
+    }
+  ],
 
   // Returns the portfolio as one element. Empty sections are left out.
   render: function (data) {

@@ -5,7 +5,7 @@
    After a change here, update cssCopy in pop.js too. */
 
 .tpl-pop {
-  --pop-yellow: #FFE600;
+  --pop-color: #FFE600;
   --pop-black: #111111;
 
   --primary: #111111;
@@ -47,7 +47,7 @@
 .tpl-pop .pf-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  background: var(--pop-yellow);
+  background: var(--pop-color);
 }
 
 .tpl-pop .pf-intro { display: contents; }
@@ -97,8 +97,8 @@
 .tpl-pop .pf-skills,
 .tpl-pop .pf-contact {
   --text: #FFFFFF;
-  --text-muted: #FFE600;
-  --accent: #FFE600;
+  --text-muted: var(--pop-color);
+  --accent: var(--pop-color);
 
   color: var(--text);
   background: var(--pop-black);
@@ -107,7 +107,7 @@
 .tpl-pop .chip {
   font-weight: 700;
   color: var(--pop-black);
-  background: var(--pop-yellow);
+  background: var(--pop-color);
   border: 0;
   border-radius: 0;
 }
@@ -123,7 +123,7 @@
   border-radius: 0;
 }
 
-.tpl-pop .pf-project:nth-child(even) { background: var(--pop-yellow); }
+.tpl-pop .pf-project:nth-child(even) { background: var(--pop-color); }
 
 .tpl-pop .pf-project a { font-weight: 700; }
 
@@ -132,7 +132,7 @@
   font-weight: 700;
 }
 
-.tpl-pop .pf-education { background: var(--pop-yellow); }
+.tpl-pop .pf-education { background: var(--pop-color); }
 
 .tpl-pop .pf-education-item {
   margin: 0;

@@ -6,7 +6,23 @@ registerTemplate({
   name: "Magazine",
   category: "Creative",
   description: "A huge serif name, your bio as a quote and two newspaper columns.",
-  colors: ["#C8102E", "#1A1A1A", "#CFCAC0", "#FBFAF7"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "red", name: "Red", swatch: ["#C8102E", "#1A1A1A"], colors: {} },
+    {
+      id: "cobalt", name: "Cobalt", swatch: ["#1D4ED8", "#14181F"],
+      colors: {
+        "--primary": "#14181F", "--text": "#14181F", "--text-muted": "#4B5563", "--accent": "#1D4ED8",
+        "--bg": "#F8FAFC", "--border": "#CBD2DC"
+      }
+    },
+    {
+      id: "olive", name: "Olive", swatch: ["#4D6B1F", "#1A1A1A"],
+      colors: { "--accent": "#4D6B1F", "--bg": "#FBFAF3" }
+    }
+  ],
 
   // An extra Google font, also added to the downloaded HTML file
   fontUrl: "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap",

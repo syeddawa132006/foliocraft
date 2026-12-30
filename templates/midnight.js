@@ -5,8 +5,27 @@ registerTemplate({
   id: "midnight",
   name: "Midnight Gold",
   category: "Minimal",
-  description: "Black and gold in a thin frame, with plenty of empty space.",
-  colors: ["#0B0B0C", "#D4AF37", "#F2EDE1"], // swatches in the gallery
+  description: "A black page in a thin metallic frame, with plenty of empty space.",
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "gold", name: "Gold", swatch: ["#D4AF37", "#0B0B0C"], colors: {} },
+    {
+      id: "silver", name: "Silver", swatch: ["#C9D1DB", "#0A0C10"],
+      colors: {
+        "--primary": "#C9D1DB", "--text": "#F1F4F8", "--text-muted": "#9AA5B3", "--accent": "#C9D1DB",
+        "--bg": "#0A0C10", "--surface": "#13161C", "--border": "#C9D1DB"
+      }
+    },
+    {
+      id: "rose-gold", name: "Rose gold", swatch: ["#E5A99A", "#0F0B0B"],
+      colors: {
+        "--primary": "#E5A99A", "--text": "#F7ECE8", "--text-muted": "#B9A09A", "--accent": "#E5A99A",
+        "--bg": "#0F0B0B", "--surface": "#191313", "--border": "#E5A99A"
+      }
+    }
+  ],
   theme: "dark",
 
   // An extra Google font, also added to the downloaded HTML file

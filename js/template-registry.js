@@ -49,6 +49,15 @@ function getTemplate(id) {
   return registeredTemplates.get(id) || registeredTemplates.get(TEMPLATE_IDS[0]);
 }
 
+// Returns one colour variant of a template. An unknown id, or "", gives the
+// first variant, which uses the colours in the template's .css file.
+function getVariant(template, variantId) {
+  const found = template.variants.find(function (variant) {
+    return variant.id === variantId;
+  });
+  return found || template.variants[0];
+}
+
 /* ---------- Loading the files ----------
    The browser loads these while the page opens. The "pageshow" event waits for
    them, so pages draw their first portfolio there. */

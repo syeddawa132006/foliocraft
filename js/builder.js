@@ -1,7 +1,8 @@
 /* ==========================================================================
    builder.js - the 5-step form on builder.html.
    Uses store.js (load and save), validation.js (checks), preview.js (live
-   preview), strength.js (% complete) and ui.js (toasts).
+   preview), template-registry.js and variant-swatches.js (template and
+   colours), strength.js (% complete) and ui.js (toasts).
    1. Saving   2. Text fields   3. Skills   4. Projects and education
    5. Moving between steps      6. Live preview and strength
    7. Undo     8. Start over    9. Keyboard shortcuts   10. Start up
@@ -430,6 +431,7 @@ function updatePreview() {
   }
 
   renderPreview(data, previewPanel);
+  showTemplateChoice(data);
 
   const strength = getStrength(data);
   document.getElementById("strength-text").textContent = strength.percent + "% complete: " + strength.hint;
@@ -460,6 +462,75 @@ window.addEventListener("pageshow", function (event) {
     updateUndoButton();
   }
   updatePreview();
+});
+
+/* TEMPLATE SWITCHER AND CUSTOMIZE PANEL ---------------------------------------
+   Part of the live preview: both sit above it and only change how it looks. */
+
+const templateSelect = document.getElementById("template-select");
+const variantBox = document.getElementById("customize-variants");
+
+let swatchesTemplate = null; // the template whose colour buttons are shown
+
+// Makes the dropdown and colour buttons match the saved choice. It runs with
+// every preview update, so it is also right after Undo and Start over.
+function showTemplateChoice(data) {
+  const template = getTemplate(data.template);
+  if (!template) return; // files still loading: "pageshow" will do it soon
+
+  if (templateSelect.options.length === 0) {
+    getTemplates().forEach(function (item) {
+      templateSelect.add(new Option(item.name, item.id));
+    });
+  }
+  templateSelect.value = template.id;
+
+  // Build new buttons only for another template. Otherwise the button that was
+  // just clicked would be replaced and lose keyboard focus.
+  if (swatchesTemplate !== template) {
+    swatchesTemplate = template;
+    variantBox.replaceChildren(createVariantSwatches(template, data.variant, function (variantId) {
+      changeTemplate(template.id, variantId);
+    }));
+  } else {
+    markChosenSwatch(variantBox, template, data.variant);
+  }
+}
+
+// Saves another template or variant, and records it for the Undo button.
+// Returns true if it was saved.
+function saveTemplateChange(templateId, variantId) {
+  const before = getData();
+  const isSaved = saveTemplateChoice(templateId, variantId);
+
+  showSaveStatus(isSaved); // also shows an error toast if it failed
+  recordChange(before, currentStep);
+  updatePreview();
+  return isSaved;
+}
+
+// The same, but also offers Undo in a toast. That Undo brings back only the
+// template and colours, even if the user has typed something since.
+function changeTemplate(templateId, variantId) {
+  const before = getData();
+  const template = getTemplate(templateId);
+
+  // Already chosen: nothing to change
+  const isSameVariant = getVariant(template, before.variant) === getVariant(template, variantId);
+  if (getTemplate(before.template) === template && isSameVariant) return;
+
+  if (!saveTemplateChange(templateId, variantId)) return;
+
+  const name = template.name + " (" + getVariant(template, variantId).name + ")";
+  showToast("Changed to " + name, "success", "Undo", function () {
+    if (saveTemplateChange(before.template, before.variant)) {
+      showToast("Template changed back", "success");
+    }
+  });
+}
+
+templateSelect.addEventListener("change", function () {
+  changeTemplate(templateSelect.value, ""); // "" = the template's first colours
 });
 
 /* 7. UNDO -------------------------------------------------------------------
@@ -611,7 +682,7 @@ document.addEventListener("keydown", function (event) {
   } else if (isCtrl && event.key === "Enter") {
     event.preventDefault();
     goNext();
-  } else if (event.key === "Enter" && event.target.matches(".input")) {
+  } else if (event.key === "Enter" && event.target.matches(".step .input")) {
     // Shift + Enter in a large text box: let the browser add a new line
     if (event.shiftKey && event.target.matches("textarea")) return;
     event.preventDefault();

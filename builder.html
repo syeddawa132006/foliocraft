@@ -248,12 +248,28 @@
       <div class="preview-column">
         <div class="preview-toolbar">
           <h2>Live preview</h2>
-          <a href="templates.html">Change template</a>
+          <a href="templates.html">See all templates</a>
           <div class="chip-list preview-sizes" role="group" aria-label="Preview size">
             <button type="button" class="chip chip-selected" data-size="desktop" aria-pressed="true">Desktop</button>
             <button type="button" class="chip" data-size="mobile" aria-pressed="false">Mobile</button>
           </div>
         </div>
+
+        <!-- Quick template switcher. js/builder.js adds the options. -->
+        <div class="template-switcher">
+          <label for="template-select">Template</label>
+          <select id="template-select" class="input"></select>
+        </div>
+
+        <!-- js/builder.js adds the colour buttons of the chosen template -->
+        <details class="customize" open>
+          <summary>Customize</summary>
+          <div class="customize-row">
+            <span>Colours</span>
+            <div id="customize-variants"></div>
+          </div>
+        </details>
+
         <!-- tabindex="0" lets keyboard users focus the panel and scroll it -->
         <section id="preview-panel" class="preview-panel" aria-label="Portfolio preview" tabindex="0"></section>
       </div>
@@ -376,6 +392,7 @@
   <script src="js/portfolio-css.js"></script>
   <script src="js/preview.js"></script>
   <script src="js/template-registry.js"></script>
+  <script src="js/variant-swatches.js"></script>
   <script src="js/strength.js"></script>
   <script src="js/builder.js"></script>
 </body>

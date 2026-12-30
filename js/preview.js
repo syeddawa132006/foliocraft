@@ -213,6 +213,13 @@ function renderPreview(data, container) {
   portfolio.setAttribute("data-theme", template.theme || "light");
   portfolio.appendChild(template.render(data));
 
+  // A colour variant only replaces the values of some CSS variables. They are
+  // written on the element itself, so the downloaded file has them too.
+  const variant = getVariant(template, data.variant);
+  Object.entries(variant.colors).forEach(function ([name, value]) {
+    portfolio.style.setProperty(name, value);
+  });
+
   keepOldPhoto(portfolio, container);
   container.replaceChildren(portfolio); // swap old for new in one go
 }

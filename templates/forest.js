@@ -6,7 +6,30 @@ registerTemplate({
   name: "Forest",
   category: "Professional",
   description: "A calm green sidebar for contact and skills, with numbered projects.",
-  colors: ["#1F3D2B", "#EEF3EA", "#D3E4C8", "#8A4B1F"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "forest", name: "Forest", swatch: ["#1F3D2B", "#D3E4C8"], colors: {} },
+    {
+      id: "autumn", name: "Autumn", swatch: ["#5A2E16", "#F3D9BF"],
+      colors: {
+        "--side-bg": "#5A2E16", "--side-surface": "#6E3C20", "--side-border": "#9A6A4C",
+        "--side-text": "#FBF3EA", "--side-link": "#F3D9BF",
+        "--primary": "#5A2E16", "--text": "#33211A", "--text-muted": "#6B5548", "--accent": "#9A3412",
+        "--bg": "#F7F0E6", "--surface": "#FDFAF5", "--border": "#E2D2BE"
+      }
+    },
+    {
+      id: "lake", name: "Lake", swatch: ["#173B4F", "#CFE6F1"],
+      colors: {
+        "--side-bg": "#173B4F", "--side-surface": "#22506A", "--side-border": "#4F7F99",
+        "--side-text": "#EEF6FA", "--side-link": "#CFE6F1",
+        "--primary": "#173B4F", "--text": "#1B2C36", "--text-muted": "#4E6470", "--accent": "#155E75",
+        "--bg": "#EAF2F5", "--surface": "#F8FBFC", "--border": "#C4D7E0"
+      }
+    }
+  ],
 
   // Returns the portfolio as one element. Empty sections are left out.
   render: function (data) {
@@ -29,6 +52,12 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-forest {
+  --side-bg: #1F3D2B;
+  --side-surface: #2C5039;
+  --side-border: #5E7F68;
+  --side-text: #F1F5EC;
+  --side-link: #D3E4C8;
+
   --primary: #1F3D2B;
   --text: #22301F;
   --text-muted: #55624F;
@@ -54,12 +83,12 @@ registerTemplate({
 .tpl-forest .pf-intro { order: -1; }
 
 .tpl-forest .pf-sidebar {
-  --text: #F1F5EC;
-  --text-muted: #D3E4C8;
-  --accent: #D3E4C8;
-  --bg: #1F3D2B;
-  --surface: #2C5039;
-  --border: #5E7F68;
+  --text: var(--side-text);
+  --text-muted: var(--side-link);
+  --accent: var(--side-link);
+  --bg: var(--side-bg);
+  --surface: var(--side-surface);
+  --border: var(--side-border);
 
   display: flex;
   flex-direction: column;

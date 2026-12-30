@@ -525,7 +525,7 @@ button.chip-selected:hover {
 .template-card-selected:hover { border-color: var(--accent); }
 
 .template-name {
-  margin: 16px 0 4px;
+  margin: 0;
   font-size: 1.125rem;
 }
 
@@ -562,6 +562,7 @@ button.chip-selected:hover {
 
 .template-details {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -576,17 +577,107 @@ button.chip-selected:hover {
   border-radius: 8px;
 }
 
+/* Colour variants: round buttons, then the name of the chosen one.
+   Used on the cards, in the large preview and in the builder. */
 .swatches {
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-/* The colour itself is set by js/templates.js. The border shows white ones. */
+/* js/variant-swatches.js sets the colours. The border shows white ones. */
 .swatch {
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: 1px solid var(--text-muted);
   border-radius: 50%;
+  cursor: pointer;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Thicker and blue, so focus looks different from "chosen" */
+.swatch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatch-name {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Lift these above the invisible layer of .template-open, so they can be
+   clicked without opening the preview */
+.template-card .swatch,
+.heart-button {
+  position: relative;
+  z-index: 1;
+}
+
+.template-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.heart-button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.heart-button:hover { color: var(--text); }
+
+.heart-button[aria-pressed="true"] { color: var(--accent); }
+
+.dialog-variants { margin-bottom: 16px; }
+
+.gallery-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.check-label input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent); /* the blue of a ticked box */
+}
+
+.gallery-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
 .template-badge {
@@ -721,11 +812,48 @@ button.chip-selected:hover {
   flex-direction: column;
   width: 100%;
   min-height: 320px;
-  max-height: calc(100vh - 170px); /* fits the screen, then scrolls inside */
+  max-height: calc(100vh - 330px); /* fits the screen, then scrolls inside */
   margin: 0 auto;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
+}
+
+/* Template dropdown and Customize panel, between the toolbar and the preview */
+.template-switcher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.template-switcher label { font-weight: 500; }
+
+.template-switcher .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.customize {
+  margin-bottom: 12px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.customize summary {
+  padding: 8px 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.customize-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 4px 0 12px;
 }
 
 /* Added by the Mobile button: about the width of a phone */

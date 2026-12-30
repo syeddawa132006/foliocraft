@@ -6,7 +6,28 @@ registerTemplate({
   name: "Pastel Dream",
   category: "Creative",
   description: "Soft pink, lavender and mint blocks with very round corners.",
-  colors: ["#FFDCE8", "#E6DEFA", "#D3F3E4", "#7A3E9D"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "dream", name: "Dream", swatch: ["#FFDCE8", "#E6DEFA"], colors: {} },
+    {
+      id: "sherbet", name: "Sherbet", swatch: ["#FFE8CC", "#FFD9D2"],
+      colors: {
+        "--block-main": "#FFE8CC", "--block-second": "#FFF3B8", "--block-contact": "#FFD9D2",
+        "--primary": "#9A3412", "--text": "#4E3324", "--text-muted": "#705444", "--accent": "#9A3412",
+        "--bg": "#FFFDF9", "--border": "#F3DFC8"
+      }
+    },
+    {
+      id: "cloud", name: "Cloud", swatch: ["#D9E8FB", "#DDF4F7"],
+      colors: {
+        "--block-main": "#D9E8FB", "--block-second": "#DDF4F7", "--block-contact": "#E4E1FA",
+        "--primary": "#1D4ED8", "--text": "#2C3E5C", "--text-muted": "#4F6080", "--accent": "#1D4ED8",
+        "--bg": "#FBFDFF", "--border": "#D5E1F0"
+      }
+    }
+  ],
 
   // An extra Google font, also added to the downloaded HTML file
   fontUrl: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap",
@@ -31,9 +52,9 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-pastel {
-  --pastel-pink: #FFDCE8;
-  --pastel-lavender: #E6DEFA;
-  --pastel-mint: #D3F3E4;
+  --block-contact: #FFDCE8;
+  --block-main: #E6DEFA;
+  --block-second: #D3F3E4;
 
   --primary: #7A3E9D;
   --text: #4A3B5C;
@@ -73,16 +94,16 @@ registerTemplate({
   align-items: center;
   gap: 24px;
   text-align: center;
-  background: var(--pastel-lavender);
+  background: var(--block-main);
 }
 
-.tpl-pastel .pf-skills { background: var(--pastel-mint); }
+.tpl-pastel .pf-skills { background: var(--block-second); }
 
-.tpl-pastel .pf-contact { background: var(--pastel-pink); }
+.tpl-pastel .pf-contact { background: var(--block-contact); }
 
-.tpl-pastel .pf-projects { background: var(--pastel-lavender); }
+.tpl-pastel .pf-projects { background: var(--block-main); }
 
-.tpl-pastel .pf-education { background: var(--pastel-mint); }
+.tpl-pastel .pf-education { background: var(--block-second); }
 
 .tpl-pastel .pf-photo {
   flex-shrink: 0;

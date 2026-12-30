@@ -6,7 +6,28 @@ registerTemplate({
   name: "Neon Dev",
   category: "Developer",
   description: "A dark terminal look, with projects shown like code files.",
-  colors: ["#0A0E14", "#39FF14", "#22D3EE", "#E6EDF3"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "matrix", name: "Matrix", swatch: ["#39FF14", "#22D3EE"], colors: {} },
+    {
+      id: "synthwave", name: "Synthwave", swatch: ["#FF5FD2", "#7DD3FC"],
+      colors: {
+        "--neon": "#FF5FD2",
+        "--primary": "#FF5FD2", "--text": "#F3E8FF", "--text-muted": "#B5A3CC", "--accent": "#7DD3FC",
+        "--bg": "#140B1F", "--surface": "#1F1230", "--border": "#3D2A58"
+      }
+    },
+    {
+      id: "amber", name: "Amber", swatch: ["#FFB000", "#120D05"],
+      colors: {
+        "--neon": "#FFB000",
+        "--primary": "#FFB000", "--text": "#FFF4DC", "--text-muted": "#BFAE8C", "--accent": "#FDE68A",
+        "--bg": "#120D05", "--surface": "#1D160B", "--border": "#43351B"
+      }
+    }
+  ],
   theme: "dark",
 
   // An extra Google font, also added to the downloaded HTML file
@@ -37,7 +58,7 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-neon {
-  --neon-green: #39FF14;
+  --neon: #39FF14;
 
   --primary: #39FF14;
   --text: #E6EDF3;
@@ -67,7 +88,7 @@ registerTemplate({
   gap: 20px;
   padding: 60px 24px 24px;
   background: var(--surface);
-  border: 1px solid var(--neon-green);
+  border: 1px solid var(--neon);
   border-radius: 10px;
 }
 
@@ -101,7 +122,7 @@ registerTemplate({
 
 .tpl-neon .pf-name {
   font-size: 1.875rem;
-  color: var(--neon-green);
+  color: var(--neon);
 }
 
 .tpl-neon .pf-title { color: var(--accent); }
@@ -151,21 +172,21 @@ registerTemplate({
 
 .tpl-neon .pf-project::before { content: "project-" counter(project) ".js"; }
 
-.tpl-neon .pf-item-title { color: var(--neon-green); }
+.tpl-neon .pf-item-title { color: var(--neon); }
 
 .tpl-neon .chip {
   gap: 0;
   padding: 4px 10px;
   color: var(--text);
   background: var(--surface);
-  border-color: var(--neon-green);
+  border-color: var(--neon);
   border-radius: 4px;
 }
 
 .tpl-neon .chip::before {
   content: ">";
   margin-right: 8px;
-  color: var(--neon-green);
+  color: var(--neon);
 }
 
 .tpl-neon .pf-contact-list { flex-direction: column; }

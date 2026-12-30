@@ -6,7 +6,28 @@ registerTemplate({
   name: "Glass",
   category: "Creative",
   description: "Frosted glass cards floating on a soft, colourful background.",
-  colors: ["#F472B6", "#8B5CF6", "#22D3EE", "#FDBA74"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "aurora", name: "Aurora", swatch: ["#F472B6", "#8B5CF6"], colors: {} },
+    {
+      id: "sunrise", name: "Sunrise", swatch: ["#FB7185", "#FDE047"],
+      colors: {
+        "--blob-1": "#FB7185", "--blob-2": "#FDE047", "--blob-3": "#FDBA74", "--blob-4": "#F472B6",
+        "--primary": "#9F1239", "--text": "#3B1220", "--text-muted": "#5F3A45", "--accent": "#9F1239",
+        "--bg": "#FED7AA"
+      }
+    },
+    {
+      id: "lagoon", name: "Lagoon", swatch: ["#2DD4BF", "#3B82F6"],
+      colors: {
+        "--blob-1": "#2DD4BF", "--blob-2": "#60A5FA", "--blob-3": "#A7F3D0", "--blob-4": "#3B82F6",
+        "--primary": "#1E3A8A", "--text": "#0F2A43", "--text-muted": "#33506B", "--accent": "#1E3A8A",
+        "--bg": "#BAE6FD"
+      }
+    }
+  ],
 
   // Returns the portfolio as one element. Empty sections are left out.
   render: function (data) {
@@ -35,6 +56,11 @@ registerTemplate({
 .tpl-glass {
   --glass: rgba(255, 255, 255, 0.68);
 
+  --blob-1: #F472B6;
+  --blob-2: #22D3EE;
+  --blob-3: #FDBA74;
+  --blob-4: #8B5CF6;
+
   --primary: #4C1D95;
   --text: #1E1B3A;
   --text-muted: #3F3B5C;
@@ -44,10 +70,10 @@ registerTemplate({
   --border: #FFFFFF;
 
   background:
-    radial-gradient(circle at 10% 5%, #F472B6, transparent 45%),
-    radial-gradient(circle at 95% 15%, #22D3EE, transparent 45%),
-    radial-gradient(circle at 15% 85%, #FDBA74, transparent 45%),
-    radial-gradient(circle at 90% 90%, #8B5CF6, transparent 50%),
+    radial-gradient(circle at 10% 5%, var(--blob-1), transparent 45%),
+    radial-gradient(circle at 95% 15%, var(--blob-2), transparent 45%),
+    radial-gradient(circle at 15% 85%, var(--blob-3), transparent 45%),
+    radial-gradient(circle at 90% 90%, var(--blob-4), transparent 50%),
     var(--bg);
 }
 

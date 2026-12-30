@@ -5,8 +5,15 @@ registerTemplate({
   id: "pop",
   name: "Bold Pop",
   category: "Creative",
-  description: "A yellow and black poster with your name in very large letters.",
-  colors: ["#FFE600", "#111111", "#FFFFFF"], // swatches in the gallery
+  description: "A bright poster with your name in very large letters.",
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "lemon", name: "Lemon", swatch: ["#FFE600", "#111111"], colors: {} },
+    { id: "bubblegum", name: "Bubblegum", swatch: ["#FF8AC4", "#111111"], colors: { "--pop-color": "#FF8AC4" } },
+    { id: "aqua", name: "Aqua", swatch: ["#6EE7F5", "#111111"], colors: { "--pop-color": "#6EE7F5" } }
+  ],
 
   // An extra Google font, also added to the downloaded HTML file
   fontUrl: "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap",
@@ -31,7 +38,7 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-pop {
-  --pop-yellow: #FFE600;
+  --pop-color: #FFE600;
   --pop-black: #111111;
 
   --primary: #111111;
@@ -68,7 +75,7 @@ registerTemplate({
 .tpl-pop .pf-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  background: var(--pop-yellow);
+  background: var(--pop-color);
 }
 
 .tpl-pop .pf-intro { display: contents; }
@@ -115,8 +122,8 @@ registerTemplate({
 .tpl-pop .pf-skills,
 .tpl-pop .pf-contact {
   --text: #FFFFFF;
-  --text-muted: #FFE600;
-  --accent: #FFE600;
+  --text-muted: var(--pop-color);
+  --accent: var(--pop-color);
 
   color: var(--text);
   background: var(--pop-black);
@@ -125,7 +132,7 @@ registerTemplate({
 .tpl-pop .chip {
   font-weight: 700;
   color: var(--pop-black);
-  background: var(--pop-yellow);
+  background: var(--pop-color);
   border: 0;
   border-radius: 0;
 }
@@ -140,7 +147,7 @@ registerTemplate({
   border-radius: 0;
 }
 
-.tpl-pop .pf-project:nth-child(even) { background: var(--pop-yellow); }
+.tpl-pop .pf-project:nth-child(even) { background: var(--pop-color); }
 
 .tpl-pop .pf-project a { font-weight: 700; }
 
@@ -149,7 +156,7 @@ registerTemplate({
   font-weight: 700;
 }
 
-.tpl-pop .pf-education { background: var(--pop-yellow); }
+.tpl-pop .pf-education { background: var(--pop-color); }
 
 .tpl-pop .pf-education-item {
   margin: 0;

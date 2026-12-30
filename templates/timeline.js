@@ -6,8 +6,29 @@ registerTemplate({
   id: "timeline",
   name: "Timeline",
   category: "Professional",
-  description: "Your education and projects along a line, with dates and coral dots.",
-  colors: ["#F9705A", "#C2402F", "#1F2A37", "#FFFFFF"], // swatches in the gallery
+  description: "Your education and projects along a line, with dates and bright dots.",
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "coral", name: "Coral", swatch: ["#F9705A", "#1F2A37"], colors: {} },
+    {
+      id: "indigo", name: "Indigo", swatch: ["#818CF8", "#1E1B4B"],
+      colors: {
+        "--dot": "#818CF8",
+        "--primary": "#1E1B4B", "--text": "#1E1B4B", "--text-muted": "#5B5F80", "--accent": "#4338CA",
+        "--surface": "#F6F7FD", "--border": "#D8DAF0"
+      }
+    },
+    {
+      id: "mint", name: "Mint", swatch: ["#34D399", "#16302A"],
+      colors: {
+        "--dot": "#34D399",
+        "--primary": "#16302A", "--text": "#16302A", "--text-muted": "#55695F", "--accent": "#047857",
+        "--surface": "#F4FAF7", "--border": "#D0E3DA"
+      }
+    }
+  ],
 
   // Returns the portfolio as one element. Empty sections are left out.
   render: function (data) {
@@ -33,7 +54,7 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-timeline {
-  --coral: #F9705A;
+  --dot: #F9705A;
 
   --primary: #1F2A37;
   --text: #1F2A37;
@@ -59,7 +80,7 @@ registerTemplate({
   flex-shrink: 0;
   width: 112px;
   height: 112px;
-  border: 3px solid var(--coral);
+  border: 3px solid var(--dot);
 }
 
 .tpl-timeline .pf-name { font-size: 2.25rem; }
@@ -112,7 +133,7 @@ registerTemplate({
   left: calc(var(--line) - 9px);
   width: 20px;
   height: 20px;
-  background: var(--coral);
+  background: var(--dot);
 }
 
 .tpl-timeline .pf-education-item::before,
@@ -122,7 +143,7 @@ registerTemplate({
   width: 14px;
   height: 14px;
   background: var(--bg);
-  border: 3px solid var(--coral);
+  border: 3px solid var(--dot);
 }
 
 .tpl-timeline .pf-education-item {

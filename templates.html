@@ -45,6 +45,17 @@
       <div id="category-filters" class="chip-list" role="group" aria-label="Filter by category"></div>
     </div>
 
+    <div class="gallery-options">
+      <div>
+        <label class="check-label">
+          <input type="checkbox" id="use-my-data" aria-describedby="my-data-hint">
+          Preview with my data
+        </label>
+        <p id="my-data-hint" class="gallery-hint" hidden>Add some details in the <a href="builder.html">Builder</a> first.</p>
+      </div>
+      <button type="button" id="surprise-button" class="btn-secondary">Surprise me</button>
+    </div>
+
     <div class="gallery-status">
       <p>Current template: <strong id="current-template"></strong></p>
       <p id="gallery-count" role="status"></p>
@@ -53,7 +64,7 @@
     <ul id="template-grid" class="template-grid" aria-label="Templates"></ul>
 
     <div id="gallery-empty" class="gallery-empty" hidden>
-      <p>No templates match. Try another name or category.</p>
+      <p id="gallery-empty-text"></p>
       <button type="button" id="clear-filters" class="btn-secondary">Show all templates</button>
     </div>
 
@@ -69,9 +80,10 @@
         <span id="dialog-category" class="template-tag"></span>
       </div>
       <p id="dialog-text" class="template-text"></p>
+      <div id="dialog-variants" class="dialog-variants"></div>
 
       <!-- tabindex="0" lets keyboard users scroll the preview with the arrow
-           keys. "inert" switches off the sample links inside it. -->
+           keys. "inert" switches off the links inside it. -->
       <div id="dialog-stage" class="dialog-stage" role="region" tabindex="0">
         <div id="dialog-page" class="dialog-page" inert></div>
       </div>
@@ -95,6 +107,7 @@
   <script src="js/portfolio-css.js"></script>
   <script src="js/preview.js"></script>
   <script src="js/template-registry.js"></script>
+  <script src="js/variant-swatches.js"></script>
   <script src="js/sample-data.js"></script>
   <script src="js/templates.js"></script>
 </body>

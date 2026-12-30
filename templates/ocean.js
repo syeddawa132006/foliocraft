@@ -6,7 +6,28 @@ registerTemplate({
   name: "Ocean Breeze",
   category: "Colorful",
   description: "A wide blue-to-teal header with your projects in white cards.",
-  colors: ["#1D4ED8", "#0F766E", "#F0F9FF", "#FFFFFF"], // swatches in the gallery
+
+  // Colour variants. "swatch" is the round button, "colors" are the CSS
+  // variables to replace. The first variant uses the colours of the .css file.
+  variants: [
+    { id: "ocean", name: "Ocean", swatch: ["#1D4ED8", "#0F766E"], colors: {} },
+    {
+      id: "lagoon", name: "Lagoon", swatch: ["#0E7490", "#047857"],
+      colors: {
+        "--header-start": "#0E7490", "--header-end": "#047857",
+        "--primary": "#047857", "--text": "#0B3B36", "--text-muted": "#3F5F5B", "--accent": "#047857",
+        "--bg": "#ECFDF5", "--border": "#A7F3D0"
+      }
+    },
+    {
+      id: "night", name: "Night", swatch: ["#0B1726", "#2DD4BF"],
+      colors: {
+        "--header-start": "#1E3A8A", "--header-end": "#155E75", "--chip-text": "#0B1726",
+        "--primary": "#2DD4BF", "--text": "#E2F1FA", "--text-muted": "#9FB6C8", "--accent": "#2DD4BF",
+        "--bg": "#0B1726", "--surface": "#13253A", "--border": "#27425E"
+      }
+    }
+  ],
 
   // Returns the portfolio as one element. Empty sections are left out.
   render: function (data) {
@@ -34,6 +55,10 @@ registerTemplate({
   // opened from disk. Change one, change both.
   cssCopy: String.raw`
 .tpl-ocean {
+  --header-start: #1D4ED8;
+  --header-end: #0F766E;
+  --chip-text: #FFFFFF;
+
   --primary: #0F766E;
   --text: #0F2A43;
   --text-muted: #475569;
@@ -58,7 +83,7 @@ registerTemplate({
   gap: 20px;
   padding: 40px max(24px, calc(50% - 416px));
   color: var(--text);
-  background: linear-gradient(120deg, #1D4ED8, #0F766E);
+  background: linear-gradient(120deg, var(--header-start), var(--header-end));
   border-radius: 0 0 32px 32px;
 }
 
@@ -90,7 +115,7 @@ registerTemplate({
 }
 
 .tpl-ocean .chip {
-  color: #FFFFFF;
+  color: var(--chip-text);
   background: var(--accent);
   border-color: var(--accent);
   border-radius: 999px;

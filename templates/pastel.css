@@ -4,9 +4,9 @@
    After a change here, update cssCopy in pastel.js too. */
 
 .tpl-pastel {
-  --pastel-pink: #FFDCE8;
-  --pastel-lavender: #E6DEFA;
-  --pastel-mint: #D3F3E4;
+  --block-contact: #FFDCE8;
+  --block-main: #E6DEFA;
+  --block-second: #D3F3E4;
 
   --primary: #7A3E9D;
   --text: #4A3B5C;
@@ -48,16 +48,16 @@
   align-items: center;
   gap: 24px;
   text-align: center;
-  background: var(--pastel-lavender);
+  background: var(--block-main);
 }
 
-.tpl-pastel .pf-skills { background: var(--pastel-mint); }
+.tpl-pastel .pf-skills { background: var(--block-second); }
 
-.tpl-pastel .pf-contact { background: var(--pastel-pink); }
+.tpl-pastel .pf-contact { background: var(--block-contact); }
 
-.tpl-pastel .pf-projects { background: var(--pastel-lavender); }
+.tpl-pastel .pf-projects { background: var(--block-main); }
 
-.tpl-pastel .pf-education { background: var(--pastel-mint); }
+.tpl-pastel .pf-education { background: var(--block-second); }
 
 .tpl-pastel .pf-photo {
   flex-shrink: 0;
