@@ -1,0 +1,105 @@
+/* Ocean Breeze: wide gradient header, then white cards on a pale blue page.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in ocean.js too. */
+
+.tpl-ocean {
+  --primary: #0F766E;
+  --text: #0F2A43;
+  --text-muted: #475569;
+  --accent: #0F766E;
+  --bg: #F0F9FF;
+  --surface: #FFFFFF;
+  --border: #BAE6FD;
+}
+
+/* The header and main area add their own space, so the header reaches the edges */
+.tpl-ocean .portfolio-body {
+  gap: 0;
+  max-width: none;
+  padding: 0;
+}
+
+/* White text passes AA on every part of this gradient (at least 5.4:1).
+   Changing the variables here recolours everything inside the header. */
+.tpl-ocean .pf-header {
+  --text: #FFFFFF;
+  --text-muted: #FFFFFF;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* On wide pages the side space grows, to line up with the text below */
+  padding: 40px max(24px, calc(50% - 416px));
+  color: var(--text);
+  background: linear-gradient(120deg, #1D4ED8, #0F766E);
+  border-radius: 0 0 32px 32px;
+}
+
+.tpl-ocean .pf-photo {
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  border: 3px solid #FFFFFF;
+}
+
+.tpl-ocean .pf-initials { color: var(--accent); }
+
+.tpl-ocean .pf-name { font-size: 2rem; }
+
+.tpl-ocean .pf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.tpl-ocean .pf-heading {
+  padding: 0 0 0 12px;
+  border: 0;
+  border-left: 4px solid var(--accent);
+}
+
+.tpl-ocean .chip {
+  color: #FFFFFF;
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: 999px;
+}
+
+.tpl-ocean .pf-project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.tpl-ocean .pf-project {
+  padding: 20px;
+  border-radius: 20px;
+}
+
+/* Education and contact side by side when there is room. If one is empty, the
+   other uses the full width. */
+.tpl-ocean .pf-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 32px;
+}
+
+.tpl-ocean .pf-columns:empty { display: none; }
+
+.tpl-ocean .pf-contact-list { flex-direction: column; }
+
+/* Wide: photo beside the name */
+@container (min-width: 520px) {
+  .tpl-ocean .pf-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .tpl-ocean .pf-intro {
+    flex: 1;
+    min-width: 0;
+  }
+}

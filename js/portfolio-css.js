@@ -127,7 +127,7 @@ const PORTFOLIO_CSS = `
 
 /* Only for the downloaded file. On the website, style.css already does this. */
 const DOWNLOAD_CSS = `
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -137,7 +137,7 @@ body {
   background: var(--bg);
 }
 
-h2, h3, h4 { margin: 0 0 12px; line-height: 1.25; }
+h2, h3 { margin: 0 0 12px; line-height: 1.25; }
 h3 { font-size: 1.125rem; }
 p { margin: 0 0 16px; }
 a { color: var(--accent); }

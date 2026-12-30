@@ -12,14 +12,28 @@
    ========================================================================== */
 
 // The gallery shows templates in this order. The first one is the default.
-const TEMPLATE_IDS = ["minimal", "modern", "dark"];
+const TEMPLATE_IDS = [
+  "minimal", "modern", "dark",
+  "ocean", "sunset", "forest", "royal",
+  "neon", "pastel", "corporate", "pop",
+  "glass", "timeline", "magazine", "midnight"
+];
 
 // Filled by registerTemplate(). A Map stores pairs: id -> template object.
 const registeredTemplates = new Map();
 
+// Adds a stylesheet to the page
+function addStylesheet(address) {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = address;
+  document.head.appendChild(link);
+}
+
 // Each templates/<id>.js file calls this once with its template object
 function registerTemplate(template) {
   registeredTemplates.set(template.id, template);
+  if (template.fontUrl) addStylesheet(template.fontUrl); // an extra font, optional
 }
 
 // Returns all templates as a list, in the order of TEMPLATE_IDS
@@ -40,10 +54,7 @@ function getTemplate(id) {
    them, so pages draw their first portfolio there. */
 
 TEMPLATE_IDS.forEach(function (id) {
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = "templates/" + id + ".css";
-  document.head.appendChild(link);
+  addStylesheet("templates/" + id + ".css");
 
   const script = document.createElement("script");
   script.src = "templates/" + id + ".js";

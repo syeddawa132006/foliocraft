@@ -78,14 +78,16 @@ Switching templates changes only this value, through `updateSection("template", 
 - To add one: create `templates/<id>.js` and `templates/<id>.css`, then add the id to
   `TEMPLATE_IDS` in `js/template-registry.js`. Nothing else needs to change.
 - The `.js` file calls `registerTemplate({ id, name, category, description, colors, render, cssCopy })`,
-  plus `theme: "dark"` if it uses the dark variables. `colors` is 3 or 4 hex values for the swatches.
+  plus `theme: "dark"` if it uses the dark variables and `fontUrl` if it needs an extra Google font
+  (loaded on the site and added to the downloaded HTML). `colors` is 3 or 4 hex values for the swatches.
 - `category` is one of Professional, Creative, Colorful, Developer, Minimal.
 - `render(data)` returns one element, built with the helpers in `js/preview.js` (`createPhoto`,
   `createIntro`, `createSkills`, `createProjects`, `createEducation`, `createContact`, `addParts`).
   They handle empty sections, unsafe links and placeholders. A template that builds its own
   parts must do the same, and keep the classes `placeholder`, `pf-photo` and `pf-initials`.
 - Every CSS rule starts with `.tpl-<id>`. For its own palette, a template sets the colour
-  variables on `.tpl-<id>`; this is the only place outside `style.css` with colour values.
+  variables on `.tpl-<id>`, and may set them again on a part with another background, such as a
+  sidebar. Template files are the only place outside `style.css` with colour values.
 - `cssCopy` repeats the rules of the `.css` file, for "Download HTML" when the site is opened from
   disk. Change one, change both. On a web server, Download HTML warns in the console if they differ.
 - Text contrast must pass WCAG AA (4.5:1) on both `--bg` and `--surface`. Check printing too:

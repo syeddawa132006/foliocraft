@@ -1,0 +1,174 @@
+/* Timeline: education and projects along one vertical line, with coral dots.
+   On a wide page the dates stand on the left of the line.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in timeline.js too. */
+
+.tpl-timeline {
+  --coral: #F9705A; /* only for dots, it is too light for text */
+
+  --primary: #1F2A37;
+  --text: #1F2A37;
+  --text-muted: #5B6675;
+  --accent: #C2402F;
+  --bg: #FFFFFF;
+  --surface: #F6F8FA;
+  --border: #D5DCE4;
+}
+
+.tpl-timeline .portfolio-body {
+  gap: 40px;
+  padding: 40px 24px;
+}
+
+.tpl-timeline .pf-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tpl-timeline .pf-photo {
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  border: 3px solid var(--coral);
+}
+
+.tpl-timeline .pf-name { font-size: 2.25rem; }
+
+/* Two distances from the left edge, used by everything on the timeline:
+   --line = where the line is, --text-start = where the text begins */
+.tpl-timeline .pf-timeline {
+  --line: 9px;
+  --text-start: 36px;
+
+  position: relative; /* the line is placed inside it */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.tpl-timeline .pf-timeline:empty { display: none; }
+
+.tpl-timeline .pf-timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: var(--line);
+  width: 2px;
+  background: var(--border);
+}
+
+.tpl-timeline .pf-timeline .pf-heading {
+  position: relative;
+  padding: 0 0 0 var(--text-start);
+  color: var(--accent);
+  border: 0;
+}
+
+.tpl-timeline .pf-education-item,
+.tpl-timeline .pf-project {
+  position: relative;
+  padding: 0 0 0 var(--text-start);
+}
+
+/* Dots. The left values put their centre on the middle of the 2px line. */
+.tpl-timeline .pf-timeline .pf-heading::before,
+.tpl-timeline .pf-education-item::before,
+.tpl-timeline .pf-project::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Section: a large filled dot */
+.tpl-timeline .pf-timeline .pf-heading::before {
+  top: 1px;
+  left: calc(var(--line) - 9px);
+  width: 20px;
+  height: 20px;
+  background: var(--coral);
+}
+
+/* Entry: a small ring */
+.tpl-timeline .pf-education-item::before,
+.tpl-timeline .pf-project::before {
+  top: 6px;
+  left: calc(var(--line) - 6px);
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  border: 3px solid var(--coral);
+}
+
+/* On a narrow page the date comes first, above the degree */
+.tpl-timeline .pf-education-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.tpl-timeline .pf-education-item:last-child { margin-bottom: 0; }
+
+.tpl-timeline .pf-year {
+  order: -1;
+  font-weight: 600;
+}
+
+/* Projects are plain text on the line, not boxes */
+.tpl-timeline .pf-project-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.tpl-timeline .pf-project {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Skills and contact side by side when there is room */
+.tpl-timeline .pf-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 32px;
+}
+
+.tpl-timeline .pf-columns:empty { display: none; }
+
+/* Wide: photo beside the name, and dates in their own column. A grid is used
+   for the dates, so a long one makes its row taller and never overlaps. */
+@container (min-width: 520px) {
+  .tpl-timeline .pf-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .tpl-timeline .pf-intro {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tpl-timeline .pf-timeline {
+    --line: 120px;
+    --text-start: 148px;
+  }
+
+  .tpl-timeline .pf-education-item {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    column-gap: 48px; /* 100 + 48 = 148, the same as --text-start */
+    padding: 0;
+  }
+
+  .tpl-timeline .pf-education-item > * { grid-column: 2; }
+
+  .tpl-timeline .pf-education-item > .pf-year {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    order: 0;
+    padding-top: 2px;
+    text-align: right;
+  }
+}

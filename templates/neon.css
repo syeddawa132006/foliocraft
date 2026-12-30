@@ -1,0 +1,155 @@
+/* Neon Dev: a terminal window on top, then projects as code files beside a
+   narrow column with skills, education and contact.
+   The JetBrains Mono font is loaded by fontUrl in neon.js.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in neon.js too. */
+
+.tpl-neon {
+  --neon-green: #39FF14;
+
+  --primary: #39FF14;
+  --text: #E6EDF3;
+  --text-muted: #9DA9B5;
+  --accent: #22D3EE;
+  --bg: #0A0E14;
+  --surface: #111822;
+  --border: #2B3A4A;
+}
+
+.tpl-neon .portfolio-body { max-width: 1000px; }
+
+/* Consolas or the device's own code font is used if the font cannot load */
+.tpl-neon .pf-name,
+.tpl-neon .pf-title,
+.tpl-neon .pf-heading,
+.tpl-neon .pf-item-title,
+.tpl-neon .pf-initials,
+.tpl-neon .pf-year,
+.tpl-neon .chip,
+.tpl-neon .pf-hero::before,
+.tpl-neon .pf-project::before { font-family: "JetBrains Mono", Consolas, monospace; }
+
+.tpl-neon .pf-hero {
+  position: relative; /* the title bar is placed inside it */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 60px 24px 24px; /* room for the title bar */
+  background: var(--surface);
+  border: 1px solid var(--neon-green);
+  border-radius: 10px;
+}
+
+/* The bar at the top of a window: a file name and three round buttons, which
+   are drawn as small circles in the background */
+.tpl-neon .pf-hero::before,
+.tpl-neon .pf-project::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 36px;
+  padding-left: 76px;
+  font-size: 0.8125rem;
+  line-height: 36px;
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at 20px 50%, #FF5F57 5px, transparent 6px),
+    radial-gradient(circle at 38px 50%, #FEBC2E 5px, transparent 6px),
+    radial-gradient(circle at 56px 50%, #28C840 5px, transparent 6px);
+  border-bottom: 1px solid var(--border);
+}
+
+.tpl-neon .pf-hero::before { content: "~/portfolio"; }
+
+.tpl-neon .pf-photo {
+  flex-shrink: 0;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+}
+
+.tpl-neon .pf-initials { color: var(--accent); }
+
+.tpl-neon .pf-name {
+  font-size: 1.875rem;
+  color: var(--neon-green);
+}
+
+.tpl-neon .pf-title { color: var(--accent); }
+
+.tpl-neon .pf-title::before { content: "$ "; }
+
+.tpl-neon .pf-heading {
+  padding: 0;
+  color: var(--accent);
+  border: 0;
+}
+
+.tpl-neon .pf-heading::before { content: "// "; }
+
+/* Projects take two parts of the width, the other sections one. When there is
+   no room, or nothing in one of them, they use the full width. */
+.tpl-neon .pf-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.tpl-neon .pf-projects {
+  flex: 2 1 320px;
+  min-width: 0;
+}
+
+.tpl-neon .pf-aside {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.tpl-neon .pf-aside:empty { display: none; }
+
+.tpl-neon .pf-project-grid {
+  grid-template-columns: minmax(0, 1fr);
+  counter-reset: project;
+}
+
+.tpl-neon .pf-project {
+  position: relative;
+  padding: 52px 20px 20px;
+  border-radius: 10px;
+  counter-increment: project;
+}
+
+.tpl-neon .pf-project::before { content: "project-" counter(project) ".js"; }
+
+.tpl-neon .pf-item-title { color: var(--neon-green); }
+
+/* Terminal tags */
+.tpl-neon .chip {
+  gap: 0;
+  padding: 4px 10px;
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--neon-green);
+  border-radius: 4px;
+}
+
+.tpl-neon .chip::before {
+  content: ">";
+  margin-right: 8px;
+  color: var(--neon-green);
+}
+
+.tpl-neon .pf-contact-list { flex-direction: column; }
+
+/* Wide: photo beside the name */
+@container (min-width: 520px) {
+  .tpl-neon .pf-hero { flex-direction: row; }
+
+  .tpl-neon .pf-intro {
+    flex: 1;
+    min-width: 0;
+  }
+}

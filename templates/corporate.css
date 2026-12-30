@@ -1,0 +1,114 @@
+/* Corporate: a classic one-column CV for job applications.
+   Many companies read CVs with software (an "ATS"). It copes best with one
+   column, plain text and usual headings, so there are no boxes or icons here.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in corporate.js too. */
+
+.tpl-corporate {
+  --primary: #1E3A5F;
+  --text: #1F2937;
+  --text-muted: #4B5563;
+  --accent: #1E3A5F;
+  --bg: #FFFFFF;
+  --surface: #F3F4F6;
+  --border: #CBD5E1;
+
+  line-height: 1.5; /* a little tighter, to fit more on one page */
+}
+
+.tpl-corporate .portfolio-body {
+  gap: 24px;
+  padding: 40px 32px;
+}
+
+.tpl-corporate .pf-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--accent);
+}
+
+.tpl-corporate .pf-intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.tpl-corporate .pf-name {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.tpl-corporate .pf-title {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.tpl-corporate .pf-photo {
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* A photo is shown if there is one, but initials would only be extra letters
+   for the software to misread */
+.tpl-corporate .pf-initials { display: none; }
+
+.tpl-corporate .pf-heading {
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Skills as a sentence with commas instead of boxes */
+.tpl-corporate .chip-list { display: block; }
+
+.tpl-corporate .chip {
+  display: inline;
+  padding: 0;
+  font-size: 1rem;
+  background: none;
+  border: 0;
+}
+
+.tpl-corporate .chip:not(:last-child)::after { content: ", "; }
+
+/* Projects as plain text, one below the other */
+.tpl-corporate .pf-project-grid { grid-template-columns: minmax(0, 1fr); }
+
+.tpl-corporate .pf-project {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.tpl-corporate .pf-description { margin-bottom: 4px; }
+
+/* Education: degree and school left, year right */
+.tpl-corporate .pf-education-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  margin-bottom: 12px;
+}
+
+.tpl-corporate .pf-education-item:last-child { margin-bottom: 0; }
+
+.tpl-corporate .pf-education-item > * { grid-column: 1; }
+
+.tpl-corporate .pf-education-item > .pf-year {
+  grid-row: 1;
+  grid-column: 2;
+  max-width: 160px;
+  text-align: right;
+}
+
+@media print {
+  .tpl-corporate .portfolio-body { padding: 0; } /* the page has margins */
+
+  /* Nobody can click on paper, so write web addresses after their links */
+  .tpl-corporate a[href^="http"]::after { content: " (" attr(href) ")"; }
+}

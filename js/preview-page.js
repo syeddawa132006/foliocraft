@@ -80,7 +80,13 @@ function escapeHtml(text) {
 
 // Builds the complete HTML file as text. "await" waits for the template's styles.
 async function buildHtmlFile() {
-  const templateCss = await getTemplateCss(getData().template);
+  const template = getTemplate(getData().template);
+  const templateCss = await getTemplateCss(template.id);
+
+  // Some templates use an extra font, for example Royal
+  const fontLink = template.fontUrl
+    ? `\n<link rel="stylesheet" href="${escapeHtml(template.fontUrl)}">`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -88,7 +94,7 @@ async function buildHtmlFile() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(getPortfolioTitle())}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">${fontLink}
 <style>
 ${getThemeCss()}${PORTFOLIO_CSS}${DOWNLOAD_CSS}${templateCss}</style>
 </head>

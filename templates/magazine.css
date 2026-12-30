@@ -1,0 +1,158 @@
+/* Magazine: a huge serif name like a front page, the bio as a large quote, then
+   text in two newspaper columns.
+   The DM Serif Display font is loaded by fontUrl in magazine.js.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in magazine.js too. */
+
+.tpl-magazine {
+  --primary: #1A1A1A;
+  --text: #1A1A1A;
+  --text-muted: #5C5751;
+  --accent: #C8102E;
+  --bg: #FBFAF7;
+  --surface: #FFFFFF;
+  --border: #CFCAC0;
+}
+
+.tpl-magazine .portfolio-body {
+  max-width: 1000px;
+  padding: 40px 24px;
+}
+
+/* This font has only one weight. Georgia is used if it cannot load. */
+.tpl-magazine .pf-name,
+.tpl-magazine .pf-bio,
+.tpl-magazine .pf-heading,
+.tpl-magazine .pf-item-title,
+.tpl-magazine .pf-initials {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+
+/* "contents" removes the box around name, title and bio, so the grid can place
+   each of them */
+.tpl-magazine .pf-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tpl-magazine .pf-intro { display: contents; }
+
+/* The title is a small red line above the name */
+.tpl-magazine .pf-title {
+  grid-row: 1;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* cqi is 1% of the portfolio's width, so the name grows with the page */
+.tpl-magazine .pf-name {
+  grid-row: 2;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  font-size: clamp(2.5rem, 12cqi, 7.5rem);
+  line-height: 1;
+  border-bottom: 4px solid var(--text);
+}
+
+.tpl-magazine .pf-photo {
+  grid-row: 3;
+  width: 160px;
+  height: 200px;
+  margin-bottom: 24px;
+  border-radius: 0;
+}
+
+.tpl-magazine .pf-initials { font-size: 3.5rem; }
+
+/* Pull quote: large slanted text with a red quotation mark above it */
+.tpl-magazine .pf-bio {
+  grid-row: 4;
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.tpl-magazine .pf-bio::before {
+  content: "\201C"; /* opening quotation mark */
+  display: block;
+  height: 36px;
+  font-size: 4.5rem;
+  font-style: normal;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* The browser fills the first column, then the second, like a newspaper. It
+   uses one column when there is no room for two of 230px. */
+.tpl-magazine .pf-main {
+  columns: 2 230px;
+  column-gap: 40px;
+  column-rule: 1px solid var(--border);
+}
+
+.tpl-magazine .pf-main:empty { display: none; }
+
+.tpl-magazine .pf-main > section { margin-bottom: 32px; }
+
+.tpl-magazine .pf-main > section:last-child { margin-bottom: 0; }
+
+.tpl-magazine .pf-heading {
+  padding: 8px 0 0;
+  font-size: 1.625rem;
+  border: 0;
+  border-top: 3px solid var(--accent);
+  break-after: avoid; /* not alone at the bottom of a column */
+}
+
+.tpl-magazine .pf-item-title { font-size: 1.25rem; }
+
+/* Plain blocks split over columns more reliably than a grid */
+.tpl-magazine .pf-project-grid { display: block; }
+
+.tpl-magazine .pf-project {
+  margin-bottom: 20px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.tpl-magazine .pf-project:last-child { margin-bottom: 0; }
+
+.tpl-magazine .pf-project,
+.tpl-magazine .pf-education-item,
+.tpl-magazine .pf-skills,
+.tpl-magazine .pf-contact { break-inside: avoid; }
+
+.tpl-magazine .chip {
+  background: none;
+  border-color: var(--text);
+  border-radius: 0;
+}
+
+.tpl-magazine .pf-contact-list { flex-direction: column; }
+
+/* Wide: photo left, quote right. The space between them belongs to the photo,
+   so the quote starts at the edge when there is no photo. */
+@container (min-width: 520px) {
+  .tpl-magazine .pf-cover { grid-template-columns: auto minmax(0, 1fr); }
+
+  .tpl-magazine .pf-title,
+  .tpl-magazine .pf-name { grid-column: 1 / -1; }
+
+  .tpl-magazine .pf-photo {
+    grid-column: 1;
+    margin: 0 32px 0 0;
+  }
+
+  .tpl-magazine .pf-bio {
+    grid-row: 3;
+    grid-column: 2;
+    align-self: center;
+  }
+}

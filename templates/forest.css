@@ -1,0 +1,128 @@
+/* Forest: deep green sidebar with photo, contact and skills; numbered projects
+   on a light sage page.
+   Shared portfolio styles are in js/portfolio-css.js.
+   After a change here, update cssCopy in forest.js too. */
+
+.tpl-forest {
+  --primary: #1F3D2B;
+  --text: #22301F;
+  --text-muted: #55624F;
+  --accent: #8A4B1F;
+  --bg: #EEF3EA;
+  --surface: #FAFBF7;
+  --border: #C9D6C0;
+}
+
+/* Narrow: name first, then the green box, then the rest. "contents" removes the
+   box around the main sections, so "order" can move the name above the green. */
+.tpl-forest .portfolio-body {
+  gap: 32px;
+  width: 100%;
+  max-width: none;
+  padding: 32px 0;
+}
+
+.tpl-forest .pf-content { display: contents; }
+
+.tpl-forest .pf-intro,
+.tpl-forest .pf-projects,
+.tpl-forest .pf-education { padding: 0 24px; }
+
+.tpl-forest .pf-intro { order: -1; }
+
+/* Changing the variables here recolours everything inside the sidebar */
+.tpl-forest .pf-sidebar {
+  --text: #F1F5EC;
+  --text-muted: #D3E4C8;
+  --accent: #D3E4C8;
+  --bg: #1F3D2B;
+  --surface: #2C5039;
+  --border: #5E7F68;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 24px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Nothing to show in the sidebar: use the full width for the rest */
+.tpl-forest .pf-sidebar:empty { display: none; }
+
+.tpl-forest .pf-sidebar:empty + .pf-content { grid-column: 1 / -1; }
+
+.tpl-forest .pf-photo {
+  width: 112px;
+  height: 112px;
+  border-radius: 24px; /* a soft square instead of a circle */
+}
+
+.tpl-forest .pf-name { font-size: 2rem; }
+
+.tpl-forest .pf-title { color: var(--accent); }
+
+.tpl-forest .pf-contact-list { flex-direction: column; }
+
+/* Projects: one per row, numbered 01, 02, 03 by CSS */
+.tpl-forest .pf-project-grid {
+  grid-template-columns: minmax(0, 1fr);
+  counter-reset: project;
+}
+
+.tpl-forest .pf-project {
+  padding: 16px 20px;
+  border-radius: 6px;
+  counter-increment: project;
+}
+
+.tpl-forest .pf-project .pf-item-title::before {
+  content: counter(project, decimal-leading-zero);
+  margin-right: 12px;
+  color: var(--accent);
+}
+
+/* Wide: sidebar left, content right */
+@container (min-width: 520px) {
+  .tpl-forest .portfolio-body {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 0;
+    min-height: 480px;
+    padding: 0;
+  }
+
+  .tpl-forest .pf-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 880px;
+    padding: 32px 24px;
+  }
+
+  .tpl-forest .pf-intro,
+  .tpl-forest .pf-projects,
+  .tpl-forest .pf-education { padding: 0; }
+}
+
+/* Full page: more room for both columns */
+@container (min-width: 900px) {
+  .tpl-forest .portfolio-body { grid-template-columns: 300px minmax(0, 1fr); }
+
+  .tpl-forest .pf-sidebar { padding: 48px 32px; }
+
+  .tpl-forest .pf-content { padding: 48px; }
+}
+
+/* On screen, the green reaches the bottom even if there is little text */
+@media screen {
+  .tpl-forest {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tpl-forest .portfolio-body { flex: 1 0 auto; }
+
+  /* Only the downloaded file has the portfolio directly inside <body> */
+  body > .tpl-forest { min-height: 100vh; }
+}

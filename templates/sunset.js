@@ -1,0 +1,127 @@
+/* Sunset Glow template. Its styles are in sunset.css.
+   The create...() and addParts() helpers come from js/preview.js. */
+
+registerTemplate({
+  id: "sunset",
+  name: "Sunset Glow",
+  category: "Colorful",
+  description: "A warm orange-to-pink banner with your photo in the centre.",
+  colors: ["#FB923C", "#EC4899", "#C8372D", "#FFF7ED"], // swatches in the gallery
+
+  // Returns the portfolio as one element. Empty sections are left out.
+  render: function (data) {
+    const banner = createElement("div", "pf-banner"); // only decoration
+
+    const main = addParts(createElement("div", "pf-main"), [
+      createPhoto(data.personal),
+      createIntro(data.personal),
+      createSkills(data.skills),
+      createProjects(data.projects),
+      createEducation(data.education),
+      createContact(data.contact)
+    ]);
+
+    return addParts(createElement("div", "portfolio-body"), [banner, main]);
+  },
+
+  // Same rules as sunset.css. Only used by "Download HTML" when the site is
+  // opened from disk. Change one, change both.
+  cssCopy: String.raw`
+.tpl-sunset {
+  --primary: #431407;
+  --text: #431407;
+  --text-muted: #7C4A32;
+  --accent: #C8372D;
+  --bg: #FFF7ED;
+  --surface: #FFFFFF;
+  --border: #FED7AA;
+}
+
+.tpl-sunset .portfolio-body {
+  gap: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.tpl-sunset .pf-banner {
+  height: 150px;
+  background: linear-gradient(100deg, #FB923C, #EC4899);
+}
+
+.tpl-sunset .pf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.tpl-sunset .pf-photo {
+  position: relative;
+  flex-shrink: 0;
+  width: 136px;
+  height: 136px;
+  margin: -68px auto -24px;
+  border: 6px solid #FFFFFF;
+}
+
+.tpl-sunset .pf-initials {
+  font-size: 2.25rem;
+  color: var(--text);
+  background: var(--border);
+}
+
+.tpl-sunset .pf-intro { text-align: center; }
+
+.tpl-sunset .pf-intro:first-child { padding-top: 40px; }
+
+.tpl-sunset .pf-name { font-size: 2.125rem; }
+
+.tpl-sunset .pf-heading {
+  margin-bottom: 16px;
+  padding: 0;
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--accent);
+  border: 0;
+}
+
+.tpl-sunset .chip-list,
+.tpl-sunset .pf-contact-list { justify-content: center; }
+
+.tpl-sunset .chip {
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.tpl-sunset .pf-project-grid { grid-template-columns: minmax(0, 1fr); }
+
+.tpl-sunset .pf-project {
+  padding: 20px 24px;
+  border-left: 6px solid #FB923C;
+}
+
+.tpl-sunset .pf-education-item {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 0 24px 24px;
+  border-left: 2px solid var(--border);
+}
+
+.tpl-sunset .pf-education-item:last-child { padding-bottom: 0; }
+
+.tpl-sunset .pf-education-item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+`
+});
